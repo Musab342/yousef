@@ -152,7 +152,7 @@ const VO=0.5; // voice offset in video
 const WORDS=__WORDS__;
 const W=WORDS.map(w=>({t:w[0].replace(/[.…،,؟!]+/g,m=>m.includes('؟')?'؟':'').replace(/\.\.\./g,''),s:w[1]+VO,e:w[2]+VO}));
 const PHR=[[0,4],[5,7],[8,9],[10,14],[15,18],[19,22],[23,23],[24,31],[32,36],[37,41],[42,44],[45,46],[47,49]];
-const SC={S1:[0,5.25],S2:[5.25,8.75],S3:[8.75,11.9],S4:[11.9,17.1],S5:[17.1,21.35],S6:[21.35,24.55],S7:[24.55,28.2]};
+const SC={S1:[0,5.25],S2:[5.25,8.75],S3:[8.75,11.9],S4:[11.9,17.1],S5:[17.1,21.35],S6:[21.35,40],S7:[90,95]};
 const $=id=>document.getElementById(id);
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const p=(t,a,b)=>cl((t-a)/(b-a));
@@ -235,7 +235,7 @@ const RINGS=[0,1,2].map(i=>mk('circle',{cx:540,cy:880,r:100,fill:'none',stroke:'
 /* captions */
 function caption(t){const cap=$('cap');let pi=-1;
   for(let i=0;i<PHR.length;i++){const a=W[PHR[i][0]].s-0.15,b=(i+1<PHR.length?W[PHR[i+1][0]].s-0.15:W[PHR[i][1]].e+0.6);if(t>=a&&t<b){pi=i;break}}
-  if(t>24.4||pi===0||pi===6)pi=-1;
+  if(t>24.9||pi===0||pi===6)pi=-1;
   if(pi<0){cap.innerHTML='';return}
   const [a,b]=PHR[pi];const k=pi;
   if(cap.dataset.k!=k){cap.dataset.k=k;cap.innerHTML=W.slice(a,b+1).map((w,i)=>`<span data-i="${a+i}">${({27:'الـ',28:'HR',11:'50'})[a+i]||w.t}</span>`).join(' ')}
@@ -255,7 +255,7 @@ window.render=function(t){
   const f=Math.floor(t*30);$('grain').style.transform=`translate(${-(f*37%50)}px,${-(f*53%50)}px)`;
   document.querySelectorAll('.goldtxt').forEach(g=>g.style.backgroundPosition=`${(100-((t*18)%100))}% 0`);
   /* header */
-  const hs=eo(p(t,4.6,5.3)),he=eio(p(t,24.2,24.6));
+  const hs=eo(p(t,4.6,5.3)),he=0;
   st($('hdr'),{o:hs*(1-he),y:(1-hs)*-30});
   st($('brand'),{o:eo(p(t,.2,1))*(1-he)});
 
@@ -336,15 +336,15 @@ window.render=function(t){
     $('S7').style.opacity=e.fi*(1-eio(p(t,27.6,28.2)));}
 
   /* light sweep on transitions */
-  const cuts=[5.25,8.75,11.9,17.1,21.35,24.55];let sw=0;cuts.forEach(c=>{sw=Math.max(sw,Math.sin(Math.PI*p(t,c-.3,c+.4)))});
+  const cuts=[5.25,8.75,11.9,17.1,21.35];let sw=0;cuts.forEach(c=>{sw=Math.max(sw,Math.sin(Math.PI*p(t,c-.3,c+.4)))});
   $('sweep').style.background=`radial-gradient(70% 40% at 50% ${40+sw*10}%, rgba(120,215,165,${.10*sw}) 0%, transparent 70%)`;
   caption(t);
-  const fade=eio(p(t,0,.4))*(1-eio(p(t,27.7,28.2)));$('stage').style.opacity=fade;
+  const fade=eio(p(t,0,.4))*(1-eio(p(t,24.75,25.18)));$('stage').style.opacity=fade;
 };
 const WARP=[[0, 0], [0.5, 0.6], [0.906, 1.04], [2.334, 1.74], [2.706, 2.22], [3.066, 2.72], [3.797, 3.26], [4.238, 3.84], [4.331, 4.019], [5.26, 5.3], [5.492, 5.52], [6.537, 6.62], [6.793, 6.9], [7.257, 7.44], [7.512, 7.8], [7.617, 7.98], [8.882, 9.04], [9.37, 9.56], [9.475, 9.72], [9.591, 9.96], [10.067, 10.5], [10.519, 11.12], [10.612, 11.3], [11.065, 12.06], [12.04, 13.2], [13.016, 14.3], [13.329, 14.64], [13.503, 14.92], [13.666, 15.16], [14.026, 15.44], [14.386, 15.82], [14.722, 16.219], [14.85, 16.42], [15.756, 17.38], [16.057, 17.86], [16.173, 18.18], [16.359, 18.62], [16.417, 18.68], [17.23, 19.64], [17.567, 20.0], [17.729, 20.24], [18.345, 21.16], [18.763, 21.84], [19.668, 22.82], [20.028, 23.2], [20.411, 23.9], [21.491, 25.16], [21.909, 25.58], [22.907, 26.58], [23.29, 26.98], [23.406, 27.12], [24.184, 27.7]];
 function warp(t){const A=WARP;if(t<=A[0][1])return t;for(let i=1;i<A.length;i++){if(t<=A[i][1]){const k=(t-A[i-1][1])/(A[i][1]-A[i-1][1]);return A[i-1][0]+k*(A[i][0]-A[i-1][0])}}return A[A.length-1][0]+(t-A[A.length-1][1])}
 const _render=window.render;window.render=t=>_render(warp(t));
-window.DUR=31.72;
+window.DUR=28.7;
 </script>
 </body>
 </html>
