@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+:root{--ink:#E6ECF8;--muted:#8D9AB8;--b1:#4D7CF2;--b2:#2A55C9;--bL:#9DBBFF;--line:rgba(110,150,255,.30);--neg:#FF8A9A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#04070F;font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink)}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#13214A 0%,#0A1228 48%,#04070F 100%)}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+#grain{position:absolute;inset:-50px;opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+#vignette{position:absolute;inset:0;background:radial-gradient(100% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%);z-index:49;pointer-events:none}
+#sweep{position:absolute;inset:0;z-index:48;pointer-events:none;mix-blend-mode:screen}
+.abs{position:absolute}
+.scene{position:absolute;inset:0;opacity:0}
+.h1{font-family:Alexandria;font-weight:800}
+.bt{background:linear-gradient(100deg,#2A55C9 0%,#6E97FF 35%,#4D7CF2 55%,#B9CEFF 70%,#2A55C9 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1.5px solid var(--line);border-radius:36px;box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(77,124,242,.12);backdrop-filter:blur(18px)}
+.chip{font-family:Alexandria;font-weight:600;font-size:26px;color:var(--bL);padding:12px 30px;border:1.5px solid var(--line);border-radius:999px;background:rgba(77,124,242,.08)}
+.pill{display:inline-flex;align-items:center;gap:10px;font-family:Alexandria;font-weight:700;font-size:34px;color:#fff;padding:12px 28px;border-radius:999px;background:linear-gradient(100deg,#2A55C9,#5F8BF5);box-shadow:0 10px 30px rgba(42,85,201,.35);white-space:nowrap}
+.pill.o{background:rgba(77,124,242,.10);color:var(--bL);border:1.5px solid var(--line);box-shadow:none}
+.sk{height:22px;border-radius:11px;background:rgba(255,255,255,.12)}
+#hdr{top:205px;left:0;right:80px;text-align:center;z-index:30}
+#hdr .t{margin-top:16px;font-family:Alexandria;font-weight:700;font-size:50px}
+#cap{left:70px;right:150px;top:1300px;text-align:center;font-family:Alexandria;font-weight:700;font-size:56px;line-height:1.45;z-index:40}
+#cap span{display:inline-block;margin:0 4px;padding:0 10px;border-radius:16px}
+.card{position:absolute;border-radius:28px;padding:30px}
+.row{display:flex;align-items:center;gap:24px}
+.av{width:96px;height:96px;border-radius:50%;flex:none}
+.lbl{font-size:30px;color:var(--muted)}
+.ttl{font-family:Alexandria;font-weight:700;font-size:40px}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="bg"></div>
+<div id="hdr" class="abs"><span class="chip">منصة ترشيح · نصيحة لينكدإن</span><div class="t">الكلمات <span class="bt">المفتاحية</span></div></div>
+<div id="content" style="position:absolute;inset:0;transform-origin:540px 400px;transform:translate(-40px,-22px) scale(.845)">
+
+<!-- S1 -->
+<div class="scene" id="S1">
+  <div class="abs h1" id="s1t" style="top:470px;left:0;right:0;text-align:center;font-size:112px;line-height:1.2;white-space:nowrap"><span class="bt">مسؤول التوظيف</span></div>
+  <div class="abs h1" id="s1s" style="top:660px;left:0;right:0;text-align:center;font-size:76px"><span id="s1a">يدوّر…</span> <span id="s1b" style="color:var(--muted)">بس ما يلقاك</span></div>
+  <div id="grid"></div>
+  <svg id="mag" class="abs" width="220" height="220" viewBox="0 0 100 100" style="left:0;top:0;overflow:visible"><circle cx="42" cy="42" r="30" fill="rgba(110,150,255,.12)" stroke="#9DBBFF" stroke-width="6"/><path d="M64 64l22 22" stroke="#9DBBFF" stroke-width="9" stroke-linecap="round"/></svg>
+</div>
+
+<!-- S2 -->
+<div class="scene" id="S2">
+  <div class="abs lbl" id="s2l" style="top:470px;left:0;right:0;text-align:center;font-size:40px">مسؤول التوظيف يبحث بـ</div>
+  <div class="abs glass" id="s2bar" style="left:90px;width:900px;top:560px;height:150px;border-radius:40px;display:flex;align-items:center;gap:20px;padding:0 34px">
+    <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#9DBBFF" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <span class="pill" id="k1">إدارة مشاريع</span><span class="pill" id="k2">تحليل بيانات</span>
+  </div>
+  <div id="s2res"></div>
+</div>
+
+<!-- S3 -->
+<div class="scene" id="S3">
+  <div class="abs glass card" id="prof" style="left:110px;width:860px;top:500px;height:640px;padding:44px">
+    <div class="row"><div class="av" style="background:linear-gradient(135deg,#9DBBFF,#2A55C9);display:flex;align-items:center;justify-content:center;font-family:Alexandria;font-weight:800;font-size:38px">أنت</div>
+      <div><div class="ttl">ملفك الشخصي</div><div class="lbl">أبحث عن فرصة جديدة</div></div></div>
+    <div class="lbl" style="margin-top:44px">الكلمات اللي يبحث عنها مسؤول التوظيف:</div>
+    <div class="row" style="margin-top:24px;gap:18px"><span class="pill o" id="m1" style="border-style:dashed">إدارة مشاريع</span><span class="pill o" id="m2" style="border-style:dashed">تحليل بيانات</span></div>
+    <div id="nobadge" style="margin-top:56px;display:inline-flex;align-items:center;gap:14px;font-family:Alexandria;font-weight:700;font-size:36px;color:var(--neg);padding:14px 30px;border-radius:999px;border:1.5px solid rgba(255,138,154,.4);background:rgba(255,138,154,.08)">✕ ما تطلع في البحث</div>
+  </div>
+</div>
+
+<!-- S4 -->
+<div class="scene" id="S4">
+  <div class="abs lbl" id="s4a" style="top:520px;left:0;right:0;text-align:center;font-family:Alexandria;font-weight:600;font-size:52px;color:var(--ink)">أفضل طريقة عشان تعرف</div>
+  <svg id="key" class="abs" width="360" height="360" viewBox="0 0 120 120" style="left:360px;top:640px;overflow:visible">
+    <defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9CEFF"/><stop offset="1" stop-color="#2A55C9"/></linearGradient></defs>
+    <circle cx="40" cy="60" r="24" fill="none" stroke="url(#kg)" stroke-width="10"/><path d="M64 60h44M92 60v16M104 60v12" stroke="url(#kg)" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+  <div class="abs h1" id="s4b" style="top:1050px;left:0;right:0;text-align:center;font-size:110px"><span class="bt">الكلمات المفتاحية</span></div>
+</div>
+
+<!-- S5 -->
+<div class="scene" id="S5"><div id="deck"></div><div id="freq" style="display:none"></div></div>
+
+<!-- S6 -->
+<div class="scene" id="S6">
+  <div class="abs glass card" id="prof2" style="left:110px;width:860px;top:460px;height:960px;padding:44px"></div>
+</div>
+
+<!-- S7 -->
+<div class="scene" id="S7">
+  <svg id="shield" class="abs" width="380" height="420" viewBox="0 0 100 110" style="left:350px;top:520px;overflow:visible">
+    <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(110,150,255,.35)"/><stop offset="1" stop-color="rgba(42,85,201,.08)"/></linearGradient></defs>
+    <path d="M50 5L90 20v32c0 26-18 44-40 53C28 96 10 78 10 52V20z" fill="url(#sg)" stroke="#9DBBFF" stroke-width="3.5"/>
+    <path id="chk" d="M30 55l14 14 27-29" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="abs h1" id="s7t" style="top:1000px;left:0;right:0;text-align:center;font-size:96px">بشرط تكون <span class="bt">عندك فعلًا</span></div>
+</div>
+
+<!-- S8 -->
+<div class="scene" id="S8">
+  <div class="abs glass card" id="course" style="left:130px;width:820px;top:470px;height:300px;padding:40px">
+    <div class="row" style="justify-content:space-between"><div class="ttl">تعلّم مهارة جديدة</div><div class="ttl bt" id="pc" style="direction:ltr">0%</div></div>
+    <div style="margin-top:40px;height:26px;border-radius:13px;background:rgba(255,255,255,.08);overflow:hidden"><div id="bar" style="height:100%;width:0;border-radius:13px;background:linear-gradient(90deg,#2A55C9,#9DBBFF)"></div></div>
+    <div class="lbl" style="margin-top:26px">Power BI · تحليل بيانات</div>
+  </div>
+  <div class="abs" id="ai" style="left:130px;width:820px;top:860px">
+    <div class="row" style="gap:20px;align-items:flex-start">
+      <div id="aiav" style="width:100px;height:100px;border-radius:30px;flex:none;background:linear-gradient(135deg,#9DBBFF,#2A55C9);display:flex;align-items:center;justify-content:center;font-family:Alexandria;font-weight:800;font-size:40px;direction:ltr">✦AI</div>
+      <div class="glass" id="bub" style="flex:1;border-radius:34px 6px 34px 34px;padding:34px 38px;min-height:150px">
+        <div id="dots" style="display:flex;gap:14px;padding-top:30px"><i></i><i></i><i></i></div>
+        <div id="aitx" style="font-family:Alexandria;font-weight:600;font-size:38px;line-height:1.6"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S9 -->
+<div class="scene" id="S9">
+  <div class="abs" id="save" style="left:330px;width:420px;height:120px;top:620px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:20px;font-family:Alexandria;font-weight:800;font-size:46px;color:#fff;background:linear-gradient(100deg,#2A55C9,#7FA4FF 50%,#2A55C9);background-size:200% 100%;box-shadow:0 18px 50px rgba(42,85,201,.45)">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="#fff"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span id="savet">احفظها</span></div>
+  <svg id="moon" class="abs" width="110" height="110" viewBox="0 0 24 24" style="left:150px;top:615px"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#B9CEFF"/></svg>
+  <div class="abs glass" id="res9" style="left:90px;width:900px;top:790px;height:660px;padding:40px"></div>
+</div>
+
+</div>
+<div id="cap" class="abs"></div>
+<div id="sweep"></div>
+<canvas id="grain" width="1180" height="2020"></canvas>
+<div id="vignette"></div>
+</div>
+
+<script>
+const RAW=__WORDS__;
+const OV={19:'بروفايلك',61:'بروفايلك',52:'والـ'};
+const W=RAW.map((w,i)=>({t:OV[i]||w[0].replace(/[.،,]+$/,''),s:w[1],e:w[2]}));
+const PHR=[[0,2],[3,5],[6,8],[9,11],[12,14],[15,19],[20,22],[23,25],[26,28],[29,33],[34,37],[38,40],[41,42],[43,46],[47,49],[50,51],[52,57],[58,59],[60,62],[63,64]];
+const B=i=>W[i].s-0.12;
+const SC={S1:[0,B(6)],S2:[B(6),B(15)],S3:[B(15),B(23)],S4:[B(23),B(29)],S5:[B(29),B(38)],S6:[B(38),B(43)],S7:[B(43),B(47)],S8:[B(47),B(58)],S9:[B(58),99]};
+const DUR=W[64].e+0.85; window.DUR=DUR;
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eb=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, eq=x=>1-Math.pow(1-x,5);
+function st(el,o){const s=el.style;let tr='';if(o.x!=null||o.y!=null)tr+=`translate(${o.x||0}px,${o.y||0}px) `;if(o.s!=null)tr+=`scale(${o.s}) `;if(o.r!=null)tr+=`rotate(${o.r}deg) `;if(tr)s.transform=tr;if(o.o!=null)s.opacity=o.o;if(o.b!=null)s.filter=o.b>.05?`blur(${o.b}px)`:'none'}
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const mkd=(cls,html,css,par)=>{const d=document.createElement('div');if(cls)d.className=cls;if(html!=null)d.innerHTML=html;if(css)d.style.cssText=css;par.appendChild(d);return d};
+
+/* bg */
+const BL=[[160,300,700,'77,124,242',.14],[900,700,800,'60,90,200',.14],[300,1300,900,'110,150,255',.08],[850,1650,700,'42,85,201',.12],[540,950,600,'185,206,255',.05]];
+const blobs=BL.map(b=>{const d=mkd('blob',null,`width:${b[2]}px;height:${b[2]}px;background:radial-gradient(circle,rgba(${b[3]},${b[4]}) 0%,rgba(${b[3]},0) 70%)`,$('bg'));return{d,b}});
+const PART=[];for(let i=0;i<34;i++){const r=4+rnd()*14;PART.push({d:mkd('blob',null,`width:${r}px;height:${r}px;background:radial-gradient(circle,rgba(185,206,255,${.3+rnd()*.4}) 0%,rgba(185,206,255,0) 70%)`,$('bg')),x:rnd()*1080,y:rnd()*1920,v:10+rnd()*30,ph:rnd()*6})}
+const g=$('grain').getContext('2d'),gi=g.createImageData(1180,2020);for(let i=0;i<gi.data.length;i+=4){const v=rnd()*255;gi.data[i]=gi.data[i+1]=gi.data[i+2]=v;gi.data[i+3]=255}g.putImageData(gi,0,0);
+
+/* S1 grid */
+const GR=[];const ME=4;
+for(let i=0;i<9;i++){const cx=i%3,cy=Math.floor(i/3);const x=135+cx*280,y=820+cy*215;
+  const me=i===ME;const d=mkd('glass',`<div class="av" style="width:70px;height:70px;margin:0 auto;background:${me?'transparent':`linear-gradient(135deg,${['#9DBBFF','#7C8FB8','#B9CEFF'][i%3]},#2A55C9)`};${me?'border:3px dashed rgba(157,187,255,.5);display:flex;align-items:center;justify-content:center;font-family:Alexandria;font-weight:800;font-size:36px;color:#9DBBFF':''}">${me?'؟':''}</div><div class="sk" style="width:70%;margin:18px auto 0"></div><div class="sk" style="width:45%;margin:12px auto 0;opacity:.6"></div>`,
+  `position:absolute;left:${x}px;top:${y}px;width:250px;height:185px;border-radius:26px;padding:22px`,$('S1'));GR.push({d,x,y,me})}
+const s1me=mkd('',`أنت`,`position:absolute;left:${GR[ME].x+80}px;top:${GR[ME].y-26}px;font-family:Alexandria;font-weight:700;font-size:26px;color:#fff;background:linear-gradient(90deg,#5F8BF5,#2A55C9);padding:6px 20px;border-radius:999px`,$('S1'));
+
+/* S2 results */
+const R2=[0,1,2].map(i=>mkd('glass',`<div class="row"><div class="av" style="background:linear-gradient(135deg,${['#9DBBFF','#7C8FB8','#B9CEFF'][i]},#2A55C9);filter:blur(3px)"></div><div style="flex:1"><div class="sk" style="width:${60-i*10}%"></div><div class="sk" style="width:${40-i*5}%;margin-top:14px;opacity:.6"></div></div></div>`,
+  `position:absolute;left:90px;width:900px;top:${800+i*190}px;height:165px;border-radius:28px;padding:34px`,$('S2')));
+
+/* S5 deck */
+const ADS=[['Project Control Manager','Blacksand',[['إدارة مشاريع',1],['Primavera',0],['تحليل بيانات',1]]],['Data Analyst','NEOM',[['تحليل بيانات',1],['Power BI',1],['إدارة مشاريع',1]]],['Project Manager','Aramco',[['إدارة مشاريع',1],['Agile',0],['Power BI',1]]]];
+const DK=ADS.map((a,i)=>{const d=mkd('glass',`<div class="row" style="gap:18px"><div style="width:64px;height:64px;border-radius:16px;background:#1a2550;display:flex;align-items:center;justify-content:center;font-family:Alexandria;font-weight:800;color:#9DBBFF;font-size:30px">${a[1][0]}</div><div style="direction:ltr;text-align:right;flex:1"><div style="font-family:Alexandria;font-weight:700;font-size:34px">${a[0]}</div><div class="lbl" style="font-size:26px">${a[1]} · الرياض</div></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px">${a[2].map(k=>`<span class="pill o kw" data-r="${k[1]}" style="font-size:28px;padding:10px 22px">${k[0]}</span>`).join('')}</div>`,
+  `position:absolute;left:150px;width:780px;top:470px;height:270px;border-radius:32px;padding:34px;transform-origin:50% 0`,$('deck'));return d});
+const FQ=[['إدارة مشاريع','×3'],['تحليل بيانات','×2'],['Power BI','×2']];
+$('freq').innerHTML=`<div class="lbl" style="margin-bottom:16px">الكلمات اللي تتكرر</div>`+FQ.map((f,i)=>`<div class="row fq" style="justify-content:space-between;height:96px;border-top:1px solid rgba(255,255,255,${i?'.07':'0'})"><span class="pill" style="font-size:32px">${f[0]}</span><span class="h1 bt" style="font-size:52px;direction:ltr">${f[1]}</span></div>`).join('');
+
+/* S6 profile sections */
+const SEC=[['العنوان','Project Manager | إدارة مشاريع'],['الخبرات','تحليل بيانات'],['المهارات','Power BI']];
+$('prof2').innerHTML=`<div class="row"><div class="av" style="background:linear-gradient(135deg,#9DBBFF,#2A55C9);display:flex;align-items:center;justify-content:center;font-family:Alexandria;font-weight:800;font-size:38px">أنت</div><div><div class="ttl">ملفك الشخصي</div><div class="lbl">لينكدإن</div></div></div>`+
+  SEC.map((s,i)=>`<div class="sec" style="margin-top:40px;height:200px;border-radius:26px;border:1.5px dashed rgba(157,187,255,.3);padding:26px 30px;background:rgba(255,255,255,.025)"><div class="lbl">${s[0]}</div><div style="margin-top:22px"><span class="pill sp">${s[1]}</span></div></div>`).join('');
+const SECS=[...$('prof2').querySelectorAll('.sec')],SP=[...$('prof2').querySelectorAll('.sp')];
+
+/* S8 dots style */
+[...$('dots').children].forEach(i=>i.style.cssText='display:block;width:18px;height:18px;border-radius:50%;background:#9DBBFF');
+const AITX='أكيد! هذي خطة تعلّم Power BI في ٤ أسابيع ✦';
+
+/* S9 results */
+$('res9').innerHTML=`<div class="row" style="height:96px;border-radius:26px;border:2px solid rgba(110,150,255,.5);padding:0 30px;gap:18px;direction:ltr;font-family:Alexandria;font-weight:600;font-size:40px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9DBBFF" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Project Manager</div>`;
+const R9=[0,1,2].map(i=>mkd('',`<div class="row"><div class="av" style="width:90px;height:90px;background:linear-gradient(135deg,${['#7C8FB8','#9DBBFF','#B9CEFF'][i]},#2A55C9);filter:blur(3px)"></div><div style="flex:1"><div class="sk" style="width:${55-i*8}%"></div><div class="sk" style="width:35%;margin-top:14px;opacity:.6"></div></div></div>`,
+  `position:absolute;left:40px;right:40px;top:${180+i*150}px;height:130px;border-radius:24px;padding:20px 26px;background:rgba(255,255,255,.035);border:1.5px solid rgba(255,255,255,.07)`,$('res9')));
+const me9=mkd('',`<div class="row"><div class="av" style="width:90px;height:90px;background:linear-gradient(135deg,#B9CEFF,#2A55C9);display:flex;align-items:center;justify-content:center;font-family:Alexandria;font-weight:800;font-size:34px">أنت</div><div style="flex:1"><div class="ttl" style="font-size:36px">ملفك الشخصي</div><div class="lbl" style="direction:ltr;text-align:right;font-size:26px">Project Manager · Power BI</div></div></div><div style="position:absolute;left:24px;top:-22px;font-family:Alexandria;font-weight:700;font-size:24px;color:#fff;background:linear-gradient(90deg,#5F8BF5,#2A55C9);padding:6px 18px;border-radius:999px">ظهرت في البحث</div>`,
+  `position:absolute;left:40px;right:40px;top:180px;height:130px;border-radius:24px;padding:20px 26px;background:linear-gradient(rgba(77,124,242,.16),rgba(77,124,242,.16)),#0E1733;border:2px solid rgba(110,150,255,.7);z-index:5`,$('res9'));
+
+function caption(t){const cap=$('cap');let pi=-1;
+  for(let i=0;i<PHR.length;i++){const a=W[PHR[i][0]].s-0.12,b=i+1<PHR.length?W[PHR[i+1][0]].s-0.12:DUR;if(t>=a&&t<b){pi=i;break}}
+  if(pi===0)pi=-1; if(pi<0){cap.innerHTML='';cap.dataset.k='';return}
+  const [a,b]=PHR[pi];
+  if(cap.dataset.k!=pi){cap.dataset.k=pi;cap.innerHTML=W.slice(a,b+1).map((w,i)=>`<span data-i="${a+i}">${w.t}</span>`).join(' ')}
+  let ai=-1;for(let j=a;j<=b;j++)if(W[j].s-0.05<=t)ai=j; if(ai>=0&&t>W[ai].e+0.25)ai=-1;
+  cap.querySelectorAll('span').forEach(sp=>{const i=+sp.dataset.i,w=W[i];const q=eo(p(t,w.s-0.08,w.s+0.16));const act=i===ai;
+    sp.style.opacity=(0.3+0.7*q).toFixed(3);sp.style.transform=`translateY(${(1-q)*16}px)`;sp.style.color=act?'#B9CEFF':'#E6ECF8';sp.style.background=act?'rgba(77,124,242,.20)':'transparent'});
+  const q=eo(p(t,W[a].s-0.12,W[a].s+0.1));cap.style.opacity=q;
+}
+function env(t,id){const[a,b]=SC[id];const fi=eq(p(t,a-0.05,a+0.35)),fo=eio(p(t,b-0.22,b+0.04));return{fi,fo,on:t>a-0.1&&t<b+0.1,o:fi*(1-fo)}}
+const T=i=>W[i].s;
+
+window.render=function(t){
+  blobs.forEach(({d,b},i)=>{d.style.transform=`translate(${b[0]+Math.sin(t*.25+i*1.7)*70-b[2]/2}px,${b[1]+Math.cos(t*.2+i)*60-b[2]/2}px)`});
+  PART.forEach(q=>{q.d.style.transform=`translate(${q.x+Math.sin(t*.6+q.ph)*20}px,${((q.y-t*q.v)%1920+1920)%1920}px)`;q.d.style.opacity=(.4+.6*Math.abs(Math.sin(t*.8+q.ph))).toFixed(2)});
+  const f=Math.floor(t*30);$('grain').style.transform=`translate(${-(f*37%50)}px,${-(f*53%50)}px)`;
+  document.querySelectorAll('.bt').forEach(e=>e.style.backgroundPosition=`${100-((t*18)%100)}% 0`);
+  const hs=eo(p(t,SC.S2[0]-.1,SC.S2[0]+.4));st($('hdr'),{o:hs,y:(1-hs)*-30});
+  let e;
+  /* S1 */
+  e=env(t,'S1');$('S1').style.opacity=e.o;
+  if(e.on){const a=eq(p(t,0.05,0.6));st($('s1t'),{o:a,s:1.1-.1*a,b:(1-a)*20});
+    const qa=eo(p(t,T(2)-.1,T(2)+.25));st($('s1a'),{o:qa,y:(1-qa)*24});$('s1a').style.display='inline-block';
+    const qb=eo(p(t,T(3)-.1,T(3)+.25));st($('s1b'),{o:qb,y:(1-qb)*24});$('s1b').style.display='inline-block';
+    GR.forEach((c,i)=>{const q=eq(p(t,.35+i*.04,.75+i*.04));st(c.d,{o:q*(c.me?(1-.45*eo(p(t,T(4),T(5)))):1),y:(1-q)*40})});
+    const path=[[0,0],[1,0],[2,0],[2,1],[0,1],[0,2],[1,2],[2,2]];const mp=p(t,0.8,2.85)*(path.length-1);const k=Math.min(path.length-2,Math.floor(mp)),fr=eio(mp-k);
+    const A=path[k],Bp=path[k+1];const gx=A[0]+(Bp[0]-A[0])*fr,gy=A[1]+(Bp[1]-A[1])*fr;
+    st($('mag'),{x:135+gx*280+60,y:820+gy*215-10,o:eo(p(t,.7,1.0))});
+    GR.forEach(c=>{if(c.me)return;const dx=(c.x-135)/280-gx,dy=(c.y-820)/215-gy;const near=Math.max(0,1-Math.hypot(dx,dy));c.d.style.borderColor=`rgba(110,150,255,${.3+.6*near})`});
+    const sh=p(t,T(4),T(5)+.3);st(GR[ME].d,{x:Math.sin(sh*Math.PI*6)*10*(1-sh)});st(s1me,{o:eo(p(t,1.0,1.3))});}
+  /* S2 */
+  e=env(t,'S2');$('S2').style.opacity=e.o;
+  if(e.on){const a=SC.S2[0];st($('s2l'),{o:eo(p(t,a,a+.3))});const bq=eq(p(t,a+.05,a+.45));st($('s2bar'),{o:bq,y:(1-bq)*50});
+    [[$('k1'),T(10)],[$('k2'),T(13)]].forEach(([el,s])=>{const q=eb(p(t,s-.05,s+.3));st(el,{o:cl(q*2),s:Math.max(0,q)})});
+    R2.forEach((d,i)=>{const q=eq(p(t,T(14)-.2+i*.1,T(14)+.2+i*.1));st(d,{o:q,y:(1-q)*40})});}
+  /* S3 */
+  e=env(t,'S3');$('S3').style.opacity=e.o;
+  if(e.on){const a=SC.S3[0];const pq=eq(p(t,a,a+.4));st($('prof'),{o:pq,y:(1-pq)*60});
+    [['m1',T(17)],['m2',T(18)]].forEach(([id,s])=>{const q=eo(p(t,s,s+.3));st($(id),{o:.25+.45*q,s:.9+.1*q})});
+    const nb=eb(p(t,T(20),T(20)+.35));st($('nobadge'),{o:cl(nb),s:.6+.4*nb,x:Math.sin(p(t,T(20)+.2,T(22)+.3)*Math.PI*5)*8*(1-p(t,T(20)+.2,T(22)+.3))});}
+  /* S4 */
+  e=env(t,'S4');$('S4').style.opacity=e.o;
+  if(e.on){const a=SC.S4[0];const q1=eo(p(t,a,a+.35));st($('s4a'),{o:q1,y:(1-q1)*30});
+    const kq=eb(p(t,a+.15,a+.65));st($('key'),{o:cl(kq),s:.4+.6*kq,r:-40*(1-kq)+Math.sin(t*2)*4});
+    $('key').style.filter=`drop-shadow(0 0 ${30+20*Math.sin(t*3)}px rgba(77,124,242,.6))`;
+    const q2=eq(p(t,T(27)-.1,T(27)+.4));st($('s4b'),{o:q2,s:.9+.1*q2,b:(1-q2)*14});}
+  /* S5 */
+  e=env(t,'S5');$('S5').style.opacity=e.o;
+  if(e.on){const fan=eio(p(t,T(34)-.15,T(34)+.45));
+    DK.forEach((d,i)=>{const s=T(30)+i*.18;const q=eq(p(t,s-.2,s+.25));const j=2-i;
+      const sy=(1-fan)*(j*-30+260)+fan*(i*300)+(1-q)*60, sc=(1-fan)*(1-j*.05)+fan;
+      st(d,{o:q,y:sy,s:sc});d.style.zIndex=10+i;
+      d.style.transformOrigin='50% 0';
+      d.querySelectorAll('.kw').forEach(k=>{const hl=+k.dataset.r?eo(p(t,T(37)-.1,T(37)+.3)):0;k.style.background=`rgba(77,124,242,${.10+.75*hl})`;k.style.color=hl>.5?'#fff':'#9DBBFF';k.style.boxShadow=hl?`0 0 ${30*hl}px rgba(77,124,242,.6)`:'none'})});
+    }
+  /* S6 */
+  e=env(t,'S6');$('S6').style.opacity=e.o;
+  if(e.on){const a=SC.S6[0];const pq=eq(p(t,a,a+.4));st($('prof2'),{o:pq,y:(1-pq)*60});
+    [T(40),T(41),T(42)].forEach((s,i)=>{const q=eb(p(t,s-.05,s+.35));st(SP[i],{o:cl(q*2),s:Math.max(0,.5+.5*q),y:(1-cl(q))*-50});
+      const h=eo(p(t,s,s+.3));SECS[i].style.borderColor=`rgba(110,150,255,${.3+.5*h})`;SECS[i].style.borderStyle=h>.5?'solid':'dashed';SECS[i].style.background=`rgba(77,124,242,${.025+.07*h})`});}
+  /* S7 */
+  e=env(t,'S7');$('S7').style.opacity=e.o;
+  if(e.on){const a=SC.S7[0];const sq=eb(p(t,a,a+.45));st($('shield'),{o:cl(sq),s:.5+.5*sq});
+    $('shield').style.filter=`drop-shadow(0 0 ${40*eo(p(t,T(46),T(46)+.4))}px rgba(110,150,255,.7))`;
+    const ck=$('chk'),L=ck.getTotalLength();ck.style.strokeDasharray=L;ck.style.strokeDashoffset=L*(1-eio(p(t,T(45),T(46)+.25)));
+    const tq=eo(p(t,a+.1,a+.45));st($('s7t'),{o:tq,y:(1-tq)*30});}
+  /* S8 */
+  e=env(t,'S8');$('S8').style.opacity=e.o;
+  if(e.on){const a=SC.S8[0];const cq=eq(p(t,a,a+.4));st($('course'),{o:cq,y:(1-cq)*60});
+    const pr=eio(p(t,T(50),T(51)+.5));$('bar').style.width=(pr*100)+'%';$('pc').textContent=Math.round(pr*100)+'%';
+    const aq=eq(p(t,T(52)-.15,T(52)+.3));st($('ai'),{o:aq,y:(1-aq)*60});
+    const typ=p(t,T(54),T(57)+.3);[...$('dots').children].forEach((d,i)=>d.style.opacity=.3+.7*Math.abs(Math.sin(t*6+i)));
+    $('dots').style.display=typ>0?'none':'flex';$('aitx').textContent=AITX.slice(0,Math.round(AITX.length*typ));}
+  /* S9 */
+  e=env(t,'S9');$('S9').style.opacity=e.o;
+  if(e.on){const a=SC.S9[0];const up=eio(p(t,T(60)-.2,T(60)+.3));
+    const press=p(t,T(58)+.15,T(58)+.28),rel=p(t,T(58)+.28,T(58)+.5);const sv=$('save');
+    st(sv,{o:eo(p(t,a,a+.25)),y:-170*up,s:(1-.08*eo(press)+.08*eb(rel))*(1-.15*up)});
+    sv.style.backgroundPosition=`${100-200*eio(p(t,T(58)+.3,T(59)+.3))}% 0`;$('savet').textContent=t>T(58)+.3?'تم الحفظ ✓':'احفظها';
+    const mq=eb(p(t,T(62)-.1,T(62)+.3));st($('moon'),{o:cl(mq),s:.4+.6*mq,y:-170*up,r:-30*(1-mq)});
+    $('moon').style.filter=`drop-shadow(0 0 ${25+10*Math.sin(t*3)}px rgba(185,206,255,.7))`;
+    const rq=eq(p(t,T(60)-.1,T(60)+.35));st($('res9'),{o:rq,y:(1-rq)*80-110});
+    const mv=eio(p(t,T(63)-.1,T(63)+.4));R9.forEach((d,i)=>{const q=eo(p(t,T(60)+.1+i*.1,T(60)+.4+i*.1));st(d,{o:q,y:mv*150})});
+    st(me9,{o:mv,x:(1-mv)*-120,s:1+.03*mv});me9.style.boxShadow=`0 0 ${70*mv}px rgba(77,124,242,${.4*mv})`;}
+  const cuts=Object.values(SC).slice(1).map(s=>s[0]);let sw=0;cuts.forEach(c=>{sw=Math.max(sw,Math.sin(Math.PI*p(t,c-.2,c+.3)))});
+  $('sweep').style.background=`radial-gradient(70% 40% at 50% ${40+sw*10}%,rgba(157,187,255,${.10*sw}) 0%,transparent 70%)`;
+  caption(t);
+  $('stage').style.opacity=eio(p(t,0,.15))*(1-eio(p(t,DUR-.4,DUR)));
+};
+</script>
+</body>
+</html>
