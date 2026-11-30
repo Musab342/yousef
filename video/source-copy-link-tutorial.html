@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#050B08;font-family:"IBM Plex Sans Arabic",sans-serif;color:#E4EFE8}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#10201A 0%,#0A1511 48%,#050B08 100%)}
+.blob{position:absolute;border-radius:50%}
+#grain{position:absolute;inset:-50px;opacity:.06;mix-blend-mode:overlay;z-index:50;pointer-events:none}
+.bt{background:linear-gradient(100deg,#16784C 0%,#3DB27E 35%,#2A9A68 55%,#6ED2A2 70%,#16784C 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+#top{position:absolute;top:190px;left:40px;right:120px;text-align:center;z-index:20}
+#stepn{display:inline-block;font-family:Alexandria;font-weight:700;font-size:30px;color:#6FD3A0;padding:10px 28px;border:1.5px solid rgba(52,178,120,.35);border-radius:999px;background:rgba(52,178,120,.09)}
+#instr{margin-top:16px;font-family:Alexandria;font-weight:800;font-size:58px;line-height:1.3;min-height:76px}
+#instr .en{direction:ltr;display:inline-block;color:#6FD3A0}
+#view{position:absolute;left:70px;top:380px;width:860px;height:1080px;border-radius:44px;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 2px rgba(52,178,120,.45),0 40px 100px rgba(0,0,0,.6),0 0 80px rgba(52,178,120,.18)}
+#scr{position:absolute;left:0;top:0;width:1206px;height:2622px;transform-origin:0 0}
+#scr img{width:1206px;height:2622px;display:block}
+#spot{position:absolute;inset:0;pointer-events:none}
+#ring,#rip,#rip2{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+#ring{border:6px solid #34B278;box-shadow:0 0 0 4px rgba(255,255,255,.85),0 0 40px rgba(52,178,120,.9)}
+#rip,#rip2{border:5px solid rgba(52,178,120,.9)}
+#finger{position:absolute;width:120px;height:120px;pointer-events:none;transform:translate(-30%,-12%)}
+#press{position:absolute;pointer-events:none;transform:translate(-50%,-50%) rotate(-90deg)}
+#intro{position:absolute;left:0;right:0;top:620px;text-align:center;z-index:30}
+#intro .q{font-family:Alexandria;font-weight:800;font-size:92px;line-height:1.3}
+#intro .s{margin-top:20px;font-family:Alexandria;font-weight:600;font-size:40px;color:#A9C9B8}
+#introbg{position:absolute;inset:0;background:rgba(5,11,8,.72);z-index:25}
+#done{position:absolute;left:0;right:80px;top:1330px;text-align:center;z-index:30}
+#done span{display:inline-flex;align-items:center;gap:16px;font-family:Alexandria;font-weight:800;font-size:44px;color:#fff;background:linear-gradient(100deg,#1E8A58,#34B278);padding:18px 44px;border-radius:999px;box-shadow:0 18px 50px rgba(30,138,88,.45)}
+#dots{position:absolute;top:1478px;left:0;right:80px;display:flex;justify-content:center;gap:14px;z-index:20}
+#dots i{width:16px;height:16px;border-radius:50%;background:rgba(228,239,232,.2)}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="bg"></div>
+<div id="top"><span id="stepn">الخطوة ١ من ٦</span><div id="instr"></div></div>
+<div id="view">
+  <div id="scr"><img id="img"></div>
+  <svg id="spot" width="860" height="1080"><defs><mask id="m"><rect width="860" height="1080" fill="#fff"/><circle id="hole" cx="0" cy="0" r="0" fill="#000"/></mask></defs><rect width="860" height="1080" fill="rgba(5,11,8,.62)" mask="url(#m)" id="dim"/></svg>
+  <div id="rip"></div><div id="rip2"></div><div id="ring"></div>
+  <svg id="press" width="0" height="0"></svg>
+  <svg id="finger" viewBox="0 0 64 64"><path d="M26 6c3 0 5 2 5 5v17l2-1c3-1 6 0 7 3l1 2 2-1c3-1 6 0 7 3l1 2c3-1 6 1 6 4v10c0 8-6 14-14 14h-6c-5 0-9-2-12-6L12 40c-2-3-1-6 2-7 2-1 5 0 6 2l1 2V11c0-3 2-5 5-5z" fill="#fff" stroke="#0A1511" stroke-width="2.5"/></svg>
+</div>
+<div id="dots"></div>
+<div id="introbg"></div>
+<div id="intro"><div class="q">كيف تنسخ <span class="bt">رابط حسابك</span><br>في لينكدإن؟</div><div class="s">في ٦ خطوات بسيطة</div></div>
+<div id="done"><span>✓ تم نسخ الرابط — الصقه وين ما تبي</span></div>
+<canvas id="grain" width="1180" height="2020"></canvas>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eb=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+/* time map out->src */
+const MAP=[[0,0.3],[3.0,1.45],[3.35,1.85],[5.9,3.45],[6.25,3.85],[8.9,5.8],[9.3,6.3],[11.9,7.3],[12.9,8.35],[15.6,9.3],[16.0,9.8],[18.4,10.95],[18.6,11.15],[19.2,11.4],[19.21,13.3],[20.0,13.7]];
+function src(t){if(t<=MAP[0][0])return MAP[0][1];for(let i=1;i<MAP.length;i++)if(t<=MAP[i][0]){const k=(t-MAP[i-1][0])/(MAP[i][0]-MAP[i-1][0]);return MAP[i-1][1]+k*(MAP[i][1]-MAP[i-1][1])}return MAP[MAP.length-1][1]}
+const NF=412;
+/* steps */
+const ST=[
+ {a:0.9,b:3.35,txt:'اضغط على <span class="bt">صورتك</span> فوق',x:108,y:234,z:1.5,tap:2.6},
+ {a:3.35,b:6.25,txt:'اضغط على <span class="bt">اسمك</span>',x:309,y:453,z:1.4,tap:5.5},
+ {a:6.25,b:9.3,txt:'اضغط على <span class="bt">النقاط الثلاث ⋯</span>',x:1110,y:1287,z:1.4,tap:8.5},
+ {a:9.3,b:12.9,txt:'اختر <span class="en">Contact info</span>',x:260,y:2014,z:1.4,tap:11.5,r:120},
+ {a:12.9,b:16.0,txt:'اضغط <span class="bt">مطوّل</span> على رابطك',x:435,y:441,z:1.5,long:[14.6,15.6],r:210},
+ {a:16.0,b:18.6,txt:'اختر <span class="en">Copy</span>',x:90,y:2123,z:1.3,tap:18.0,r:110},
+ {a:18.6,b:99,txt:'تم النسخ <span class="bt">✓</span>',x:603,y:330,z:1.15}];
+const OVER={x:603,y:1311,z:.578};const VW=860,VH=1080,BASE=VW/1206;
+function camAt(c){const s=BASE*c.z;const w=VW/s,h=VH/s;let cx=Math.min(Math.max(c.x,w/2),1206-w/2),cy=Math.min(Math.max(c.y,h/2),2622-h/2);if(w>=1206)cx=603;if(h>=2622)cy=1311;return{s,cx,cy}}
+function lerpC(A,B,k){return{s:A.s+(B.s-A.s)*k,cx:A.cx+(B.cx-A.cx)*k,cy:A.cy+(B.cy-A.cy)*k}}
+const DUR=22.0;window.DUR=DUR;
+/* bg */
+[[160,300,700,'52,178,120',.12],[900,800,800,'30,120,85',.14],[400,1500,900,'52,178,120',.07]].forEach(b=>{const d=document.createElement('div');d.className='blob';d.style.cssText=`width:${b[2]}px;height:${b[2]}px;left:${b[0]-b[2]/2}px;top:${b[1]-b[2]/2}px;background:radial-gradient(circle,rgba(${b[3]},${b[4]}) 0%,rgba(${b[3]},0) 70%)`;$('bg').appendChild(d)});
+const g=$('grain').getContext('2d'),gi=g.createImageData(1180,2020);for(let i=0;i<gi.data.length;i+=4){const v=rnd()*255;gi.data[i]=gi.data[i+1]=gi.data[i+2]=v;gi.data[i+3]=255}g.putImageData(gi,0,0);
+for(let i=0;i<6;i++){$('dots').appendChild(document.createElement('i'))}
+const AR=['١','٢','٣','٤','٥','٦'];
+let lastStep=-1,lastF=-1;
+window.render=async function(t){
+  /* frame */
+  const f=Math.min(NF,Math.max(1,Math.round(src(t)*30)+1));
+  if(f!==lastF){lastF=f;const im=$('img');im.src=`f/${String(f).padStart(4,'0')}.jpg`;await im.decode()}
+  /* step */
+  let si=ST.findIndex(s=>t>=s.a&&t<s.b);
+  /* camera */
+  let cam;
+  if(t<ST[0].a+0.3){cam=lerpC(camAt(OVER),camAt(ST[0]),eio(p(t,1.0,1.9)))}
+  else{const s=ST[Math.max(0,si)];const prev=ST[Math.max(0,si-1)];cam=si>0?lerpC(camAt(prev),camAt(s),eio(p(t,s.a,s.a+.7))):lerpC(camAt(OVER),camAt(ST[0]),eio(p(t,1.0,1.9)))}
+  $('scr').style.transform=`translate(${VW/2-cam.cx*cam.s}px,${VH/2-cam.cy*cam.s}px) scale(${cam.s})`;
+  const toV=(x,y)=>[VW/2+(x-cam.cx)*cam.s,VH/2+(y-cam.cy)*cam.s];
+  /* header */
+  if(si!==lastStep){lastStep=si;if(si>=0){$('instr').innerHTML=ST[si].txt;$('stepn').textContent=si<6?`الخطوة ${AR[si]} من ٦`:'خلاص!'}}
+  const s=ST[Math.max(0,si)];const hq=eo(p(t,s.a,s.a+.35));
+  $('instr').style.opacity=si<0?0:hq;$('instr').style.transform=`translateY(${(1-hq)*24}px)`;$('stepn').style.opacity=si<0?0:eo(p(t,0.9,1.3));
+  [...$('dots').children].forEach((d,i)=>{d.style.background=i<si||si===6?'#34B278':(i===si?'#6FD3A0':'rgba(228,239,232,.2)');d.style.transform=`scale(${i===si?1.35:1})`});
+  $('dots').style.opacity=eo(p(t,0.9,1.3));
+  /* spotlight + ring */
+  let showS=0,R=s.r||95;
+  if(si>=0&&si<6){const end=s.tap!=null?s.tap+.35:s.long[1]+.2;showS=eo(p(t,s.a+.55,s.a+.95))*(1-eo(p(t,end,end+.3)))}
+  const [vx,vy]=toV(s.x,s.y);const rr=R*cam.s/BASE*0.75;
+  $('hole').setAttribute('cx',vx);$('hole').setAttribute('cy',vy);$('hole').setAttribute('r',rr*(1+.06*Math.sin(t*5)));
+  $('dim').style.opacity=showS;
+  const ring=$('ring');ring.style.left=vx+'px';ring.style.top=vy+'px';const rs=rr*2*(1+.06*Math.sin(t*5));ring.style.width=ring.style.height=rs+'px';ring.style.opacity=showS;
+  /* finger + ripple */
+  const fi=$('finger');let fo=0,fx=vx,fy=vy,fs=1;
+  if(si>=0&&si<6){const tt=s.tap!=null?s.tap:s.long[0];const ap=eo(p(t,tt-.7,tt-.15));fo=showS*cl(ap*1.5);const off=rr*0.62;fx=vx+off+(1-ap)*120;fy=vy+off+(1-ap)*160;
+    const pr=s.tap!=null?Math.sin(Math.PI*p(t,tt-.08,tt+.12)):(t>=s.long[0]&&t<=s.long[1]?1:0);fs=1-.15*pr}
+  fi.style.left=fx+'px';fi.style.top=fy+'px';fi.style.opacity=fo;fi.style.transform=`translate(-30%,-12%) scale(${fs})`;
+  [['rip',0],['rip2',.15]].forEach(([id,dl])=>{const e=$(id);let q=0;if(si>=0&&si<6&&s.tap!=null)q=p(t,s.tap+dl,s.tap+dl+.55);e.style.left=vx+'px';e.style.top=vy+'px';const d=rr*2*(1+1.2*q);e.style.width=e.style.height=d+'px';e.style.opacity=q>0&&q<1?(1-q):0});
+  /* long press progress ring */
+  const pe=$('press');if(si===4){const q=p(t,s.long[0],s.long[1]);const d=rr*2+40;pe.setAttribute('width',d);pe.setAttribute('height',d);pe.style.left=vx+'px';pe.style.top=vy+'px';const C=Math.PI*(d-12);
+    pe.innerHTML=`<circle cx="${d/2}" cy="${d/2}" r="${d/2-6}" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="8"/><circle cx="${d/2}" cy="${d/2}" r="${d/2-6}" fill="none" stroke="#34B278" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-q)}"/>`;pe.style.opacity=showS*(q>0?1:0)}else pe.style.opacity=0;
+  /* intro */
+  const io=eo(p(t,0.05,0.4))*(1-eio(p(t,0.85,1.15)));$('intro').style.opacity=io;$('introbg').style.opacity=io;$('intro').style.transform=`scale(${1.04-.04*eo(p(t,0,.5))})`;
+  /* done */
+  const dq=eb(p(t,19.4,19.8));$('done').style.opacity=cl(dq);$('done').style.transform=`scale(${.6+.4*dq})`;
+  document.querySelectorAll('.bt').forEach(e=>e.style.backgroundPosition=`${100-((t*18)%100)}% 0`);
+  const fr=Math.floor(t*30);$('grain').style.transform=`translate(${-(fr*37%50)}px,${-(fr*53%50)}px)`;
+  $('stage').style.opacity=eio(p(t,0,.15))*(1-eio(p(t,DUR-.4,DUR)));
+};
+</script>
+</body>
+</html>
