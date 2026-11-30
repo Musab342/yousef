@@ -38,6 +38,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#030B0D;font-fam
 <div id="hdr" class="abs"><span class="chip">منصة ترشيح · نصيحة لينكدإن</span><div class="t">وثّق إنجازاتك <span class="bt">أول بأول</span></div></div>
 <div id="content" style="position:absolute;inset:0;transform-origin:540px 400px;transform:translate(-40px,-22px) scale(.845)">
 
+<!-- S0 cold open -->
+<div class="scene" id="S0">
+  <div class="abs" id="c0" style="left:0;right:0;top:640px;text-align:center"><span style="display:inline-flex;align-items:center;gap:18px;font-family:Alexandria;font-weight:800;font-size:46px;color:#04201F;background:linear-gradient(90deg,#B5F2EC,#2DB5B0);padding:18px 44px;border-radius:999px;box-shadow:0 0 60px rgba(79,209,200,.5)"><svg width="58" height="58" viewBox="0 0 24 24" fill="#04201F"><path d="M3 18h18l-2-11-5 5-2-7-2 7-5-5z"/></svg>POV</span></div>
+  <div class="abs h1" id="t0" style="top:800px;left:0;right:0;text-align:center;font-size:120px;line-height:1.25;white-space:nowrap"><span id="w0a" style="display:inline-block">يا</span> <span id="w0b" class="bt" style="display:inline-block">مستقبل</span><br><span id="w0c" class="bt" style="display:inline-block">الشركة</span></div>
+  <div id="rays"></div>
+</div>
 <!-- S1 calendar -->
 <div class="scene" id="S1">
   <div class="abs h1" id="s1t" style="top:430px;left:0;right:0;text-align:center;font-size:110px;white-space:nowrap"><span class="bt">بعد سنة</span></div>
@@ -123,12 +129,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#030B0D;font-fam
 </div>
 
 <script>
-const RAW=__WORDS__;
+const RAW=__WORDS__;const OFF=1.7057;const COLD=[["يا", 0.17142857142857115, 0.285714285714283], ["مستقبل", 0.3428571428571423, 0.8380952380952337], ["الشركة.", 0.876190476190471, 1.3714285714285692]];
 const OV={9:'',10:'البروفايل',55:'بروفايلك',50:'بكركديه'};
 const W=RAW.map((w,i)=>({t:(i in OV)?OV[i]:w[0].replace(/[.،,]+$/,''),s:w[1],e:w[2]}));
 const PHR=[[0,1],[2,4],[5,10],[11,15],[16,18],[19,21],[22,25],[26,28],[29,32],[33,34],[35,39],[40,42],[43,44],[45,47],[48,51],[52,55],[56,59]];
 const B=i=>W[i].s-0.12;
-const SC={S1:[0,B(5)],S2:[B(5),B(16)],S3:[B(16),B(22)],S4:[B(22),B(29)],S5:[B(29),B(35)],S6:[B(35),B(40)],S7:[B(40),B(45)],S8:[B(45),B(52)],S9:[B(52),99]};
+const SC={S0:[0,OFF-0.1],S1:[OFF-0.1,B(5)],S2:[B(5),B(16)],S3:[B(16),B(22)],S4:[B(22),B(29)],S5:[B(29),B(35)],S6:[B(35),B(40)],S7:[B(40),B(45)],S8:[B(45),B(52)],S9:[B(52),99]};
 const DUR=W[59].e+0.85; window.DUR=DUR;
 const $=id=>document.getElementById(id);
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), p=(t,a,b)=>cl((t-a)/(b-a));
@@ -186,11 +192,16 @@ window.render=function(t){
   document.querySelectorAll('.bt').forEach(e=>e.style.backgroundPosition=`${100-((t*18)%100)}% 0`);
   const hs=eo(p(t,SC.S2[0]-.1,SC.S2[0]+.4));st($('hdr'),{o:hs,y:(1-hs)*-30});
   let e;
+  /* S0 */
+  e=env(t,'S0');$('S0').style.opacity=e.o;
+  if(e.on){const cq=eb(p(t,COLD[1][1]-.25,COLD[1][1]+.2));st($('c0'),{o:cl(cq),s:.4+.6*cq,r:(1-cq)*-12});
+    [['w0a',0],['w0b',1],['w0c',2]].forEach(([id,i])=>{const q=eb(p(t,COLD[i][1]-.08,COLD[i][1]+.25));st($(id),{o:cl(q*1.5),s:.5+.5*q,y:(1-cl(q))*40})});
+    st($('t0'),{s:1+.04*p(t,0,OFF)});$('t0').style.filter=`drop-shadow(0 0 ${30+20*Math.sin(t*4)}px rgba(79,209,200,.45))`;}
   /* S1 */
   e=env(t,'S1');$('S1').style.opacity=e.o;
-  if(e.on){const a=eq(p(t,0.05,0.5));st($('s1t'),{o:a,s:1.1-.1*a,b:(1-a)*20});
-    const cq=eq(p(t,.4,.9));st($('cal'),{o:cq,y:(1-cq)*70});
-    $('mon').textContent=Math.max(1,Math.round(12*eio(p(t,.6,T(2)+.3))));
+  if(e.on){const t1=t-(OFF-0.1);const a=eq(p(t1,0.05,0.5));st($('s1t'),{o:a,s:1.1-.1*a,b:(1-a)*20});
+    const cq=eq(p(t1,.3,.8));st($('cal'),{o:cq,y:(1-cq)*70});
+    $('mon').textContent=Math.max(1,Math.round(12*eio(p(t1,.5,T(2)-(OFF-0.1)+.3))));
     const qq=eb(p(t,T(3)-.1,T(3)+.35));st($('q'),{s:.6+.4*qq,o:cl(qq)});
     const sq=eo(p(t,T(3)-.1,T(3)+.3));st($('s1s'),{o:sq,y:(1-sq)*24});}
   /* S2 */
