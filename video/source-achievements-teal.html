@@ -33,6 +33,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#030B0D;font-fam
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.02 0.05 0.31 0.71"/><feFuncG type="table" tableValues="0.10 0.30 0.82 0.95"/><feFuncB type="table" tableValues="0.10 0.33 0.78 0.93"/></feComponentTransfer></filter></svg>
 <div id="stage">
 <div id="bg"></div>
 <div id="hdr" class="abs"><span class="chip">منصة ترشيح · نصيحة لينكدإن</span><div class="t">وثّق إنجازاتك <span class="bt">أول بأول</span></div></div>
@@ -42,7 +43,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#030B0D;font-fam
 <div class="scene" id="S0">
   <div class="abs" id="c0" style="left:0;right:0;top:590px;text-align:center"><span style="display:inline-flex;align-items:center;gap:18px;font-family:Alexandria;font-weight:800;font-size:56px;color:#04201F;background:linear-gradient(90deg,#B5F2EC,#2DB5B0);padding:20px 52px;border-radius:999px;box-shadow:0 0 60px rgba(79,209,200,.5)">POV: لمّا المدير يقولك</span></div>
   <div class="abs h1" id="t0" style="top:760px;left:-60px;right:-60px;text-align:center;font-size:178px;line-height:1.2;white-space:nowrap"><span id="w0a" style="display:inline-block">يا</span> <span id="w0b" class="bt" style="display:inline-block">مستقبل</span><br><span id="w0c" class="bt" style="display:inline-block">الشركة</span></div>
-  <div id="emo" class="abs" style="left:0;right:0;top:1215px;text-align:center;font-family:'Noto Color Emoji';font-size:250px;line-height:1">😎</div>
+  <div id="emo" class="abs" style="left:0;right:0;top:1215px;text-align:center;font-family:'Noto Color Emoji';font-size:250px;line-height:1"><span style="display:inline-block;filter:url(#duo) drop-shadow(0 0 40px rgba(79,209,200,.55))">😎</span></div>
   <div id="burst"></div>
 </div>
 <!-- S1 calendar -->
@@ -152,7 +153,7 @@ const PART=[];for(let i=0;i<34;i++){const r=4+rnd()*14;PART.push({d:mkd('blob',n
 const g=$('grain').getContext('2d'),gi=g.createImageData(1180,2020);for(let i=0;i<gi.data.length;i+=4){const v=rnd()*255;gi.data[i]=gi.data[i+1]=gi.data[i+2]=v;gi.data[i+3]=255}g.putImageData(gi,0,0);
 
 /* S0 burst */
-const BU=[...'👑🔥💼👑🔥🚀👑✨'].map((c,i)=>{const el=mkd('',c,`position:absolute;left:500px;top:1290px;font-family:'Noto Color Emoji';font-size:${70+(i%3)*20}px;opacity:0`,$('burst'));return{el,a:Math.PI*(-0.15+1.3*i/7),r:260+(i%3)*60,d:.05+(i%4)*.05,rot:(i%2?1:-1)*30}});
+const BU=[...'👑🔥💼👑🔥🚀👑✨'].map((c,i)=>{const el=mkd('',`<span style="display:inline-block;filter:url(#duo)">${c}</span>`,`position:absolute;left:500px;top:1290px;font-family:'Noto Color Emoji';font-size:${70+(i%3)*20}px;opacity:0`,$('burst'));return{el,a:Math.PI*(-0.15+1.3*i/7),r:260+(i%3)*60,d:.05+(i%4)*.05,rot:(i%2?1:-1)*30}});
 /* S3 memory rows */
 const MR=[['رفعت المبيعات','30%'],['خفّضت التكاليف','18%'],['دربت فريق من','12 موظف'],['أنهيت المشروع قبل الموعد بـ','3 أسابيع']];
 $('mem').innerHTML=`<div class="lbl" style="margin-bottom:20px">إنجازاتك قبل سنة…</div>`+MR.map((m,i)=>`<div class="row mr" style="height:140px;border-top:1px solid rgba(255,255,255,${i?'.07':'0'});justify-content:space-between"><div class="ttl" style="font-size:40px">${m[0]}</div><div class="num mn" style="font-size:52px;direction:ltr">${m[1]}</div></div>`).join('');
