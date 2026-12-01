@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=block" rel="stylesheet">
+<!--DATA-->
+<style>
+:root{--navy:#0E1A2B;--navy2:#16263D;--em:#1F9D74;--em2:#22B585;--g:#F5F7FA;--mut:#64748B;--li:#0A66C2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Alexandria,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;background:radial-gradient(1200px 900px at 85% 0%,#173252 0%,transparent 60%),radial-gradient(900px 700px at 0% 100%,#0f3a33 0%,transparent 60%),var(--navy)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:60px 60px}
+#hdr{position:absolute;top:70px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:16px;font-weight:800;font-size:40px}
+.logo{width:62px;height:54px;position:relative}
+.logo .bub{position:absolute;inset:0;background:var(--em2);border-radius:20px 20px 20px 6px;display:flex;align-items:center;justify-content:center;gap:7px}
+.logo .bub i{width:9px;height:9px;border-radius:50%;background:#fff;display:block}
+.pill{background:#ffffff14;border:1.5px solid #ffffff22;padding:12px 26px;border-radius:40px;font-size:28px;font-weight:600}
+.pill b{color:var(--em2)}
+#title{position:absolute;top:175px;left:70px;right:70px;font-size:50px;font-weight:800;line-height:1.3}
+#title span{color:var(--em2)}
+#prog{position:absolute;top:268px;left:70px;right:70px;height:8px;background:#ffffff14;border-radius:8px;overflow:hidden}
+#prog i{display:block;height:100%;background:var(--em2);border-radius:8px}
+#phone{position:absolute;left:175px;top:330px;width:730px;height:1230px;border-radius:70px;background:#05090f;padding:16px;box-shadow:0 40px 90px #0009,0 0 0 2px #ffffff18}
+#screen{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:#F3F2EF;color:#191919}
+#notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:200px;height:44px;background:#05090f;border-radius:0 0 24px 24px;z-index:20}
+#sub{position:absolute;left:60px;right:60px;top:1600px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center}
+#sub div{font-size:50px;font-weight:700;line-height:1.45;text-shadow:0 4px 18px #0008}
+#sub .en{color:var(--em2);direction:ltr;unicode-bidi:isolate;font-weight:700}
+#tap{position:absolute;width:90px;height:90px;border-radius:50%;border:6px solid var(--em2);background:#22B58555;pointer-events:none;z-index:30;display:none;box-shadow:0 0 0 8px #22B58533}
+#full{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+/* app */
+.scr{position:absolute;inset:0;padding-top:64px;font-size:27px;direction:ltr;text-align:left}
+.bar{background:#fff;height:96px;display:flex;align-items:center;padding:0 28px;gap:22px;border-bottom:1px solid #e6e6e6;font-size:30px;font-weight:600}
+.bar .x{font-size:40px;font-weight:300;color:#555}
+.sec{background:#fff;margin-top:14px;padding:26px 30px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.sh h3{font-size:36px;font-weight:700}
+.ic{display:flex;gap:22px}
+.icb{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#444;font-size:34px}
+.it{display:flex;gap:22px;padding:20px 0;border-bottom:1px solid #eee;align-items:flex-start}
+.lg{width:74px;height:74px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:30px}
+.it .tx{flex:1}
+.it b{display:block;font-size:29px;font-weight:600;margin-bottom:4px}
+.it span{display:block;color:#5e5e5e;font-size:24px;line-height:1.5}
+.pen{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#444;font-size:30px;flex:none}
+.fld{padding:18px 30px 10px}
+.fld label{display:block;color:#666;font-size:22px;margin-bottom:10px}
+.inp{border:2px solid #8c8c8c;border-radius:10px;padding:16px 18px;font-size:27px;min-height:70px;background:#fff;line-height:1.45}
+.inp.big{min-height:300px}
+.sk{height:16px;border-radius:8px;background:#dcdcdc;margin:14px 0}
+.btnrow{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e3e3;padding:24px 30px 44px;display:flex;justify-content:flex-end}
+.save{background:var(--li);color:#fff;border-radius:40px;padding:16px 46px;font-size:28px;font-weight:600}
+.hl{outline:5px solid var(--em2)!important;outline-offset:4px;border-radius:12px;box-shadow:0 0 0 14px #22B58530}
+.sel{background:#b9dcff}
+.toast{position:absolute;left:40px;right:40px;bottom:150px;background:#0E1A2B;color:#fff;border-radius:18px;padding:22px 26px;font-size:26px;display:flex;align-items:center;gap:16px;direction:rtl;text-align:right;font-family:Alexandria}
+.toast b{color:var(--em2)}
+.chip{display:inline-block;border:2px solid #8c8c8c;border-radius:30px;padding:8px 20px;margin:6px 6px 0 0;font-size:23px;font-weight:600;color:#333}
+.chip.on{border-color:var(--em);color:var(--em);background:#e9f7f1}
+.sug{border:1px solid #ddd;border-radius:10px;margin-top:8px;background:#fff;box-shadow:0 6px 20px #0002}
+.sug div{padding:18px;font-size:26px;border-bottom:1px solid #eee}
+.cur{display:inline-block;width:3px;height:30px;background:var(--li);vertical-align:middle;margin-left:2px}
+/* file page */
+.fp{position:absolute;inset:0;padding-top:64px;background:#F5F7FA;color:#0E1A2B;direction:rtl;text-align:right;font-family:Alexandria}
+.fp header{background:#0E1A2B;color:#fff;padding:26px 30px;font-size:28px}
+.fp header b{color:#22B585}
+.fb{background:#fff;border-radius:20px;margin:22px 22px 0;padding:24px;box-shadow:0 2px 6px #0001}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ft b{font-size:27px;direction:ltr}
+.cbtn{background:var(--em);color:#fff;border-radius:14px;padding:12px 24px;font-size:25px;flex:none}
+.fn{color:#64748B;font-size:22px;margin:10px 0 14px;line-height:1.6}
+.fta{direction:ltr;text-align:left;background:#F8FAFC;border:1.5px solid #e2e8f0;border-radius:12px;padding:16px;font-size:24px;line-height:1.6;min-height:120px}
+.tag{position:absolute;background:var(--em2);color:#fff;font-family:Alexandria;font-weight:700;font-size:26px;padding:10px 22px;border-radius:30px;direction:rtl;box-shadow:0 8px 20px #0004;z-index:25}
+.check{display:flex;align-items:center;gap:22px;font-size:44px;font-weight:600;margin:22px 0;direction:rtl}
+.check i{width:66px;height:66px;border-radius:50%;background:var(--em2);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:38px}
+.cl2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cl3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ph{color:#9aa4b2}
+</style></head><body>
+</head><body>
+<div id="stage"><div class="grid"></div>
+<div id="hdr"><div class="brand"><div class="logo"><div class="bub"><i></i><i></i><i></i></div></div>ترشيح</div><div class="pill" id="step"></div></div>
+<div id="title"></div><div id="prog"><i></i></div>
+<div id="phone"><div id="screen"><div id="notch"></div><div id="app"></div><div id="tap"></div></div></div>
+<div id="full"></div>
+<div id="sub"><div></div></div>
+</div>
+<script>
+// Inputs injected by make.mjs: window.DATA (client plan), window.SCENES ([{kind, ...}]), window.TIMING ([{dur, chunks:[{text,start}]}]), window.G ('m'|'f')
+const D = window.DATA, SC = window.SCENES, T = window.TIMING, F = window.G === 'f';
+const g = (m, f) => F ? f : m;
+const LEAD = 0.35, TAIL = 0.75;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 };
+const H = s => String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const cut = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s };
+const typ = (s, t0, lt, cps = 22) => s.slice(0, Math.max(0, Math.floor((lt - t0) * cps)));
+const COLORS = ['#e4572e', '#6b3fa0', '#2a7ab8', '#2e7d4f', '#c0841a', '#8a3b5c'];
+let starts = [], tot = 0;
+T.forEach(s => { starts.push(tot); tot += LEAD + s.dur + TAIL }); window.TOTAL = tot;
+const PEN = '✎', PLUS = '+';
+const first = s => String(s || '').split(/;|\||،/)[0].trim();
+const initials = s => (first(s).match(/[A-Za-z؀-ۿ]/) || ['•'])[0].toUpperCase();
+function sk(n, w = [100, 92, 96, 70]) { let h = ''; for (let i = 0; i < n; i++)h += `<div class="sk" style="width:${w[i % w.length]}%"></div>`; return h }
+const fname = H(String(D.name || '').split(/\s+/)[0]);
+
+// ---------- shared screens ----------
+function expList(edit) {
+  return `<div class="scr"><div class="bar"><span class="x">←</span>Experience</div><div class="sec">` +
+    D.experience.slice(0, 5).map((e, i) => `<div class="it"><div class="lg" style="background:${COLORS[i % 6]}">${H(initials(e.company))}</div><div class="tx"><b class="cl2">${H(cut(first(e.company), 60))}</b><div class="sk" style="width:55%;margin:12px 0 8px"></div><div class="sk" style="width:38%;margin:0"></div></div>${edit ? `<div class="pen" id="pen-${i}">${PEN}</div>` : ''}</div>`).join('') + `</div></div>`
+}
+function profile(o = {}) {
+  return `<div class="scr"><div style="height:170px;background:linear-gradient(120deg,#1F9D74,#0E1A2B)"></div>
+<div class="sec" style="margin-top:0;padding-top:70px;position:relative"><div style="position:absolute;top:-80px;left:30px;width:150px;height:150px;border-radius:50%;background:#c9d2dc;border:6px solid #fff"></div>
+<div id="pf-pen" style="position:absolute;top:18px;right:24px" class="icb">${PEN}</div>
+<b style="font-size:38px">${H(D.name || '')}</b><div id="pf-head" style="color:#444;font-size:24px;margin-top:8px;line-height:1.5" class="cl2">${o.head ? H(D.headline) : sk(2, [90, 60])}</div></div>
+<div class="sec"><div class="sh"><h3>About</h3><div class="ic"><div class="icb" id="ab-pen">${PEN}</div></div></div>${o.about ? `<div class="cl3" style="font-size:25px;line-height:1.55;color:#333">${H(D.about)}</div>` : sk(3)}</div>
+<div class="sec"><div class="sh"><h3>Experience</h3><div class="ic"><div class="icb">${PLUS}</div><div class="icb" id="exp-pen">${PEN}</div></div></div>
+${D.experience.slice(0, 2).map((e, i) => `<div class="it"><div class="lg" style="background:${COLORS[i]}">${H(initials(e.company))}</div><div class="tx"><b>${H(cut(first(e.company), 40))}</b><div class="sk" style="width:50%"></div></div></div>`).join('')}</div></div>`
+}
+function form(head, fields, opts = {}) {
+  return `<div class="scr"><div class="bar"><span class="x">✕</span>${head}</div><div style="background:#fff;height:100%">` +
+    fields.map(f => `<div class="fld"><label>${f.label}</label><div class="inp ${f.big ? 'big' : ''}" id="${f.id || ''}">${f.html}</div></div>`).join('') +
+    `</div><div class="btnrow"><div class="save" id="f-save">${opts.saved ? '✓ Saved' : 'Save'}</div></div>${opts.toast || ''}</div>`
+}
+const toast = h => `<div class="toast"><span style="font-size:34px">📋</span><div>${h}</div></div>`;
+const filePage = cards => `<div class="fp"><header>أهلًا ${fname} · <b>قصتك جاهزة</b></header>${cards}</div>`;
+const fcard = (id, title, note, text, copied) => `<div class="fb"><div class="ft"><b class="cl2">${title}</b><div class="cbtn" id="${id}">${copied ? 'تم النسخ ✓' : 'نسخ'}</div></div><div class="fn cl2" id="${id}-n">${note}</div><div class="fta">${text}</div></div>`;
+const NEXP = D.experience.length;
+
+// ---------- scene kinds: (lt, c, s) => {step,title,app|full,taps,hl,tags,since} ----------
+const K = {
+  intro: (lt, c, s) => ({
+    step: 'دليل خطوة بخطوة', full: `<div style="transform:translateY(${(1 - ease(lt / 0.8)) * 40}px);opacity:${ease(lt / 0.8)}">
+ <div class="logo" style="width:170px;height:148px;margin:0 auto 60px"><div class="bub" style="border-radius:54px 54px 54px 16px;gap:18px"><i style="width:24px;height:24px"></i><i style="width:24px;height:24px"></i><i style="width:24px;height:24px"></i></div></div>
+ <div style="font-size:44px;color:#9fb0c4;font-weight:500">دليل تطبيق</div>
+ <div style="font-size:92px;font-weight:800;line-height:1.25;margin:16px 0">خطة <span style="color:#22B585">تحسين الظهور</span></div>
+ <div style="font-size:48px;font-weight:600">على حسابك في لينكدإن</div>
+ <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin:60px 60px 0;opacity:${ease((lt - c[2]) / 0.5)}">${s.parts.map(p => `<span class="pill" style="font-size:36px">${p}</span>`).join('')}</div></div>`
+  }),
+  file: (lt, c) => {
+    const cp = lt > c[3] + 0.4, e = D.experience[0] || { title: D.headline, company: '' };
+    return {
+      step: '<b>قبل نبدأ</b> · الملف', title: `كيف ${g('تستخدم', 'تستخدمين')} <span>الملف</span>`,
+      app: filePage(fcard('cb', `Experience 1: ${H(cut(e.title, 34))}`, `في قسم Experience ← افتح الوظيفة (${H(cut(e.company, 40))}) ← غيّر المسمى والصق الوصف في Description`, `${H(e.title)}<br><br><span class="cl2">${H(e.description)}</span>`, cp) +
+        (D.experience[1] ? fcard('cb2', `Experience 2: ${H(cut(D.experience[1].title, 34))}`, `في قسم Experience ← افتح الوظيفة (${H(cut(D.experience[1].company, 30))}) ← …`, `${H(D.experience[1].title)}<br>${sk(1)}`, false) : '')),
+      hl: [lt > c[1] && lt < c[2] ? 'cb-n' : null, lt > c[2] && lt < c[4] ? 'cb' : null], taps: [['cb', c[3] + 0.3]],
+      tags: [lt > c[1] && lt < c[4] ? ['cb-n', g('① وين تلصق', '① وين تلصقين'), 0, -70] : null, lt > c[2] && lt < c[5] + 1 ? ['cb', '② زر النسخ', -120, 80] : null]
+    }
+  },
+  headline: (lt, c, s) => {
+    let r = { step: `<b>البروفايل</b> · ${s.label}`, title: 'الـ <span>Headline</span>' };
+    if (lt < c[1] + 1.1) { r.app = profile(); r.hl = [lt > c[0] + 0.8 ? 'pf-head' : null, lt > c[1] ? 'pf-pen' : null]; r.taps = [['pf-pen', c[1] + 0.8]]; return r }
+    if (lt < c[4] + 1.2) {
+      r.since = c[1] + 1.1; const pasted = lt > c[3] + 0.3;
+      r.app = form('Edit intro', [{ label: 'First name*', html: H(String(D.name || '').split(/\s+/)[0]) }, { label: 'Last name*', html: H(String(D.name || '').split(/\s+/).slice(1).join(' ')) }, { label: 'Headline*', id: 'f-h', big: true, html: pasted ? H(D.headline) : '<span class="ph">' + sk(2, [80, 50]) + '</span>' }],
+        { saved: lt > c[4] + 0.5, toast: (lt > c[2] && lt < c[3] + 0.3) ? toast(`من الملف: ${g('اضغط','اضغطي')} <b>نسخ</b> على بطاقة Headline`) : '' });
+      r.hl = [lt > c[3] && lt < c[4] ? 'f-h' : null, lt > c[4] ? 'f-save' : null]; r.taps = [['f-h', c[3] + 0.2], ['f-save', c[4] + 0.4]]; return r
+    }
+    r.since = c[4] + 1.2; r.app = profile({ head: true }); r.hl = ['pf-head']; return r
+  },
+  about: (lt, c, s) => {
+    let r = { step: `<b>البروفايل</b> · ${s.label}`, title: 'النبذة · <span>About</span>' };
+    if (lt < c[1] + 1.1) { r.app = profile({ head: true }); r.hl = [lt > c[1] - 0.3 ? 'ab-pen' : null]; r.taps = [['ab-pen', c[1] + 0.8]]; return r }
+    r.since = c[1] + 1.1; const pasted = lt > c[3] + 0.3;
+    r.app = form('Edit about', [{ label: 'About', id: 'f-a', big: true, html: pasted ? `<div style="font-size:24px;line-height:1.55;max-height:560px;overflow:hidden">${H(D.about).replace(/\n/g, '<br>')}</div>` : '<span class="ph">' + sk(5) + '</span>' }],
+      { saved: lt > c[4] + 0.5, toast: (lt > c[2] && lt < c[3] + 0.3) ? toast(`من الملف: ${g('اضغط','اضغطي')} <b>نسخ</b> على بطاقة About`) : '' });
+    r.hl = [lt > c[3] && lt < c[4] ? 'f-a' : null, lt > c[4] ? 'f-save' : null]; r.taps = [['f-a', c[3] + 0.2], ['f-save', c[4] + 0.4]]; return r
+  },
+  openExp: (lt, c) => ({ step: '<b>الخبرات</b> · تجهيز', title: 'افتح قسم <span>Experience</span>', app: profile({ head: !!D.headline }), hl: [lt > c[2] ? 'exp-pen' : null], taps: [['exp-pen', c[2] + 1.0]] }),
+  exp: (lt, c, s) => {
+    const e = D.experience[s.i], n = s.i + 1, Tn = H(e.title), Dn = `<span class="cl3">${H(e.description)}</span>`;
+    let r = { step: `<b>الخبرات</b> · ${n} من ${s.of}`, title: `خبرة <span>${H(cut(first(e.company), 22))}</span>` };
+    const fieldsFor = (title, desc, hlSel) => [{ label: 'Title*', id: 'f-title', html: title }, { label: 'Company or organization*', html: H(cut(first(e.company), 40)) }, { label: 'Description', id: 'f-desc', big: true, html: desc }];
+    const old = '<span class="ph">المسمى القديم</span>';
+    if (s.full) { // detailed walkthrough (8 chunks)
+      if (lt < c[1] + 1.2) { r.app = expList(true); r.hl = [lt > c[1] ? 'pen-' + s.i : null]; r.taps = [['pen-' + s.i, c[1] + 0.8]]; return r }
+      r.since = c[1] + 1.2; const pasted = lt > c[4] + 0.4, moved = lt > c[6] + 1.2, saved = lt > c[7] + 1.3;
+      const desc = pasted ? ((moved ? '' : `<span class="${lt > c[5] ? 'sel' : ''}">${Tn}</span><br><br>`) + Dn) : '';
+      r.app = form('Edit experience', fieldsFor(moved ? Tn : old, desc), { saved, toast: (lt > c[2] && lt < c[4] + 0.4) ? toast(`من الملف: ${g('اضغط','اضغطي')} <b>نسخ</b> على بطاقة Experience ${n}`) : '' });
+      r.hl = [lt > c[4] && lt < c[5] ? 'f-desc' : null, lt > c[5] && lt < c[6] + 1.4 ? 'f-title' : null, lt > c[7] ? 'f-save' : null];
+      r.taps = [['f-desc', c[4] + 0.3], ['f-title', c[6] + 1.0], ['f-save', c[7] + 1.1]];
+      r.tags = [lt > c[5] && lt < c[6] + 1.2 ? ['f-desc', 'أول سطر = المسمى', 0, -60] : null]; return r
+    }
+    // short (5 chunks)
+    if (lt < c[1] + 1) { r.app = expList(true); r.hl = [lt > c[1] - 0.6 ? 'pen-' + s.i : null]; r.taps = [['pen-' + s.i, c[1] + 0.6]]; return r }
+    r.since = c[1] + 1; const pasted = lt > c[2] + 1.2, moved = lt > c[3] + 1.0, saved = lt > c[4] + 0.5;
+    r.app = form('Edit experience', fieldsFor(moved ? Tn : old, pasted ? ((moved ? '' : `<span class="sel">${Tn}</span><br><br>`) + Dn) : ''), { saved });
+    r.hl = [lt > c[2] + 0.8 && lt < c[3] ? 'f-desc' : null, lt > c[3] && lt < c[4] ? 'f-title' : null, lt > c[4] ? 'f-save' : null];
+    r.taps = [['f-desc', c[2] + 1.0], ['f-title', c[3] + 0.8], ['f-save', c[4] + 0.4]]; return r
+  },
+  skills: (lt, c) => {
+    const L = D.skills_top.slice(0, 5), SK = L[0] || 'Skill'; let r = { step: '<b>المهارات</b> · Top skills', title: 'أضف <span>المهارات</span>' };
+    if (lt < c[2] + 1.1) {
+      r.app = `<div class="scr"><div class="bar"><span class="x">←</span>Profile</div><div class="sec"><div class="sh"><h3>Skills</h3><div class="ic"><div class="icb" id="sk-plus">${PLUS}</div><div class="icb">${PEN}</div></div></div><div class="it"><div class="tx">${sk(1, [60])}</div></div><div class="it"><div class="tx">${sk(1, [75])}</div></div></div></div>`;
+      r.hl = [lt > c[1] ? 'sk-plus' : null]; r.taps = [['sk-plus', c[2] + 0.8]]; return r
+    }
+    if (lt < c[6]) {
+      r.since = c[2] + 1.1; const cps = Math.max(9, SK.length / Math.max(1.5, c[4] - c[3] - 0.6)); const ty = typ(SK, c[3] + 0.3, lt, cps); const picked = lt > c[4] + 0.6;
+      r.app = `<div class="scr"><div class="bar"><span class="x">✕</span>Add skill</div><div style="background:#fff;height:100%"><div class="fld"><label>Skill*</label><div class="inp" id="sk-in">${H(picked ? SK : ty)}${picked ? '' : '<span class="cur"></span>'}</div>
+  ${(lt > c[4] - 0.4 && !picked) ? `<div class="sug"><div id="sug1"><b>${H(SK)}</b></div><div class="ph">${sk(1, [60])}</div><div class="ph">${sk(1, [45])}</div></div>` : ''}</div></div>
+  <div class="btnrow"><div class="save" id="sk-save">${lt > c[5] + 0.5 ? '✓ Saved' : 'Save'}</div></div></div>`;
+      r.hl = [lt > c[3] && lt < c[4] ? 'sk-in' : null, lt > c[4] && !picked ? 'sug1' : null, lt > c[5] ? 'sk-save' : null]; r.taps = [['sug1', c[4] + 0.4], ['sk-save', c[5] + 0.4]]; return r
+    }
+    r.since = c[6];
+    r.app = filePage(`<div class="fb"><div class="ft"><b>Top skills (أول ${L.length})</b><div class="cbtn">✓ ${L.length}/${L.length}</div></div><div class="fn">${g('أضفها', 'أضيفيها')} وحدة وحدة في قسم Skills</div>` + L.map((s, i) => `<div style="display:flex;align-items:center;gap:16px;padding:14px 0;font-size:26px;direction:ltr;border-bottom:1px solid #eef"><span style="flex:1;text-align:left">${H(s)}</span><span style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${lt > c[6] + 0.25 * (i + 1) ? '#1F9D74' : '#e2e8f0'};color:#fff">✓</span></div>`).join('') + `</div>`); return r
+  },
+  top: (lt, c) => {
+    const L = D.skills_top.slice(0, 5); let r = { step: '<b>المهارات</b> · تثبيت', title: 'ثبّتها كـ <span>Top skills</span>' };
+    if (lt < c[1] + 1.2) { r.app = profile({ head: !!D.headline, about: !!D.about }); r.hl = [lt > c[1] - 0.3 ? 'ab-pen' : null]; r.taps = [['ab-pen', c[1] + 0.8]]; return r }
+    r.since = c[1] + 1.2; const n = lt > c[3] ? Math.min(L.length, Math.floor((lt - c[3]) / 0.3) + 1) : 0;
+    r.app = `<div class="scr"><div class="bar"><span class="x">✕</span>Edit about</div><div style="background:#fff;height:100%"><div class="fld"><label>About</label><div class="inp cl3" style="min-height:160px;color:#444">${D.about ? H(D.about) : sk(3)}</div></div>
+ <div class="fld" id="ts"><label style="font-size:28px;color:#191919;font-weight:700">Top skills</label><div style="color:#666;font-size:22px;margin-bottom:8px">Add up to 5 skills</div>${L.slice(0, n).map(s => `<span class="chip on">${H(s)}</span>`).join('')}${n < L.length ? '<span class="chip">+ Add skill</span>' : ''}</div></div>
+ <div class="btnrow"><div class="save" id="ab-save">${lt > c[4] + 0.5 ? '✓ Saved' : 'Save'}</div></div></div>`;
+    r.hl = [lt > c[2] && lt < c[4] ? 'ts' : null, lt > c[4] ? 'ab-save' : null]; r.taps = [['ab-save', c[4] + 0.4]]; return r
+  },
+  more: (lt, c) => {
+    const all = D.skills_more, L = all.slice(0, 4), rest = all.length - L.length; let r = { step: '<b>المهارات</b> · الباقي', title: 'باقي <span>المهارات</span>' };
+    r.app = filePage(fcard('s2', 'Skills (الباقي)', 'كمّل أضف هذي المهارات في نفس القسم', L.map(H).join('<br>') + (rest > 0 ? `<br><span class="ph">+ ${rest} more</span>` : ''), lt > c[1] + 0.6) +
+      `<div class="fb" style="direction:ltr;text-align:left"><b style="font-size:30px">Skills</b>` + L.map((s, i) => { const on = lt > c[2] + 0.6 + i * 0.6; return `<div style="display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #eef;font-size:27px;opacity:${on ? 1 : .35}"><span style="flex:1">${H(s)}</span>${on ? '<span style="color:#1F9D74;font-weight:700">✓ Added</span>' : ''}</div>` }).join('') +
+      `<div style="margin-top:18px;opacity:${ease((lt - c[3]) / 0.4)};direction:rtl;text-align:right;background:#fff4e5;color:#b45309;border-radius:14px;padding:16px 20px;font-size:25px;font-family:Alexandria">مهارة موجودة عندك من قبل؟ ${g('تخطّاها', 'تخطّيها')} ←</div></div>`);
+    r.hl = [lt > c[1] && lt < c[2] ? 's2' : null]; r.taps = [['s2', c[1] + 0.4]]; return r
+  },
+  outro: (lt, c, s) => ({
+    step: '<b>تم</b> ✓', full: `<div style="text-align:right">
+ ${s.checks.map((t, i) => `<div class="check" style="opacity:${ease((lt - 0.3 - i * 0.45) / 0.4)};transform:translateX(${(1 - ease((lt - 0.3 - i * 0.45) / 0.4)) * -40}px)"><i>✓</i>${t}</div>`).join('')}</div>
+ <div style="margin-top:90px;opacity:${ease((lt - c[1]) / 0.5)}"><div style="font-size:40px;color:#9fb0c4">${g('وقفت', 'وقفتي')} عند خطوة؟</div><div style="font-size:58px;font-weight:800;margin-top:14px">${g('راسلنا', 'راسلينا')} على <span style="color:#22B585">الواتساب</span></div></div>
+ <div style="margin-top:110px;display:flex;align-items:center;gap:22px;opacity:${ease((lt - c[3]) / 0.5)}"><div class="logo" style="width:90px;height:78px"><div class="bub" style="border-radius:28px 28px 28px 8px;gap:10px"><i style="width:13px;height:13px"></i><i style="width:13px;height:13px"></i><i style="width:13px;height:13px"></i></div></div><div style="text-align:right"><div style="font-size:52px;font-weight:800">ترشيح</div><div style="font-size:30px;color:#9fb0c4">شبكتك ترشّحك</div></div></div>`
+  }),
+};
+const draw = (i, lt) => K[SC[i].kind](lt, T[i].chunks.map(x => x.start), SC[i]);
+const isFull = i => SC[i] && (SC[i].kind === 'intro' || SC[i].kind === 'outro');
+function subHTML(s) { return H(s).replace(/([A-Za-z][A-Za-z0-9 &;\-]*[A-Za-z0-9])/g, '<span class="en">$1</span>') }
+window.render = function (t) {
+  let i = starts.length - 1; while (i > 0 && t < starts[i]) i--;
+  const sc = T[i], lt = t - starts[i] - LEAD, r = draw(i, lt);
+  document.getElementById('step').innerHTML = r.step || '';
+  const ti = document.getElementById('title'); ti.innerHTML = r.title || ''; ti.style.opacity = r.full ? 0 : 1;
+  document.querySelector('#prog i').style.width = (t / tot * 100) + '%'; document.getElementById('prog').style.opacity = r.full ? 0 : 1;
+  const ph = document.getElementById('phone'), full = document.getElementById('full'), app = document.getElementById('app');
+  const sceneIn = ease((t - starts[i]) / 0.45), sceneOut = 1 - ease((t - (starts[i] + LEAD + sc.dur + TAIL - 0.3)) / 0.3);
+  if (r.full) { ph.style.display = 'none'; full.style.display = 'flex'; full.innerHTML = r.full; full.style.opacity = Math.min(sceneIn, sceneOut) }
+  else {
+    ph.style.display = 'block'; full.style.display = 'none'; app.innerHTML = r.app;
+    const prevPhone = i > 0 && !isFull(i - 1), nextFull = !SC[i + 1] || isFull(i + 1);
+    let op = prevPhone ? 1 : sceneIn; if (nextFull) op = Math.min(op, sceneOut);
+    ph.style.transform = prevPhone ? 'none' : `translateY(${(1 - sceneIn) * 60}px)`; ph.style.opacity = op;
+    const k = ease((lt - (r.since ?? -LEAD)) / 0.3), inner = app.firstElementChild; if (inner) { inner.style.opacity = k; inner.style.transform = `translateX(${(1 - k) * 40}px)` }
+  }
+  (r.hl || []).filter(Boolean).forEach(id => { const e = document.getElementById(id); if (e) e.classList.add('hl') });
+  const scr = document.getElementById('screen').getBoundingClientRect(), tap = document.getElementById('tap'); tap.style.display = 'none';
+  (r.taps || []).forEach(([id, at]) => {
+    const d = lt - at; if (d > -0.45 && d < 0.55) {
+      const e = document.getElementById(id); if (!e) return; const b = e.getBoundingClientRect();
+      const s = d < 0 ? 1.25 - 0.25 * ease((d + 0.45) / 0.45) : 1 + ease(d / 0.55) * 0.5; tap.style.display = 'block'; tap.style.opacity = d < 0 ? ease((d + 0.45) / 0.2) : 1 - ease(d / 0.55);
+      tap.style.left = (b.left - scr.left + b.width / 2 - 45) + 'px'; tap.style.top = (Math.min(b.top - scr.top + b.height / 2, scr.height - 60) - 45) + 'px'; tap.style.transform = `scale(${d < 0 ? s : (d < 0.12 ? 0.85 : s)})`
+    }
+  });
+  document.querySelectorAll('.tag').forEach(e => e.remove());
+  (r.tags || []).filter(Boolean).forEach(([id, txt, dx, dy]) => {
+    const e = document.getElementById(id); if (!e) return; const b = e.getBoundingClientRect(); const gg = document.createElement('div'); gg.className = 'tag'; gg.textContent = txt; document.getElementById('screen').appendChild(gg);
+    gg.style.left = clamp(b.left - scr.left + b.width / 2 - gg.offsetWidth / 2 + dx, 10, scr.width - gg.offsetWidth - 10) + 'px'; gg.style.top = (b.top - scr.top + dy) + 'px'
+  });
+  let ci = -1; sc.chunks.forEach((ch, j) => { if (lt >= ch.start - 0.05) ci = j });
+  document.querySelector('#sub div').innerHTML = ci >= 0 && lt < sc.dur + 0.4 ? subHTML(sc.chunks[ci].text) : '';
+};
+</script></body></html>

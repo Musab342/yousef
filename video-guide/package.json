@@ -1,0 +1,7 @@
+{
+  "name": "tarsheeh-video-guide",
+  "private": true,
+  "type": "module",
+  "description": "Generates a narrated how-to video for each client's visibility plan",
+  "dependencies": { "playwright": "1.49.1" }
+}

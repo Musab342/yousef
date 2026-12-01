@@ -1,0 +1,42 @@
+name: مقطع شرح خطة تحسين الظهور
+on:
+  workflow_dispatch:
+    inputs:
+      plan_url:
+        description: رابط خطة العميل (…/p/xxxx)
+        required: true
+      name:
+        description: اسم العميل بالعربي للتحية (مثال رائد)
+        required: true
+      gender:
+        description: m للرجل، f للمرأة
+        type: choice
+        options: [m, f]
+        default: m
+      skip:
+        description: أقسام يتخطاها المقطع (اختياري، مثال headline,about)
+        required: false
+        default: ""
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: video-guide } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji
+      - run: npm install && npx playwright install --with-deps chromium
+      - name: Render
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PLAN_URL: ${{ inputs.plan_url }}
+          CNAME: ${{ inputs.name }}
+          GENDER: ${{ inputs.gender }}
+          SKIP: ${{ inputs.skip }}
+        run: node make.mjs --url "$PLAN_URL" --name "$CNAME" --gender "$GENDER" ${SKIP:+--skip "$SKIP"} --out guide.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.name }}
+          path: video-guide/guide.mp4
