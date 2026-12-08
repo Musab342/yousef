@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مركز تحكم ترشيح للذكاء الاصطناعي (مختبر)</title>
+<style>
+:root{--navy:#0E1A2B;--green:#1F9D74;--bg:#F5F7FA;--card:#fff;--ink:#0E1A2B;--mute:#64748B;--line:#E2E8F0;--warn:#B45309;--bad:#B91C1C;--good:#15803D}
+*{box-sizing:border-box}body{margin:0;font-family:Alexandria,"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600}header .env{background:#B45309;color:#fff;border-radius:4px;padding:1px 8px;font-size:12px}
+header .sp{flex:1}header button,header span.who{font-size:12px}
+nav{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;padding:0 12px;overflow-x:auto}
+nav button{border:0;background:none;padding:11px 12px;font:inherit;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--green);font-weight:600}
+main{padding:18px 20px;max-width:1400px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.tile .k{color:var(--mute);font-size:12px}.tile .v{font-size:24px;font-weight:600;margin-top:2px}.tile .s{color:var(--mute);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:16px;overflow-x:auto}
+.card h2{font-size:15px;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:start;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:12px;white-space:nowrap}
+.b{display:inline-block;border-radius:10px;padding:0 9px;font-size:12px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.b.good{color:var(--good);border-color:#86EFAC}.b.warn{color:var(--warn);border-color:#FCD34D}.b.bad{color:var(--bad);border-color:#FCA5A5}.b.mute{color:var(--mute)}
+button.a{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer}
+button.a.p{background:var(--green);border-color:var(--green);color:#fff}button.a.d{color:var(--bad)}button.a:disabled{opacity:.45;cursor:not-allowed}
+.meter{height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--green);border-radius:4px}
+.note{color:var(--mute);font-size:12px}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;unicode-bidi:plaintext}
+pre{background:#0E1A2B;color:#E2E8F0;padding:10px;border-radius:6px;max-height:340px;overflow:auto;font-size:12px;direction:ltr;text-align:left;white-space:pre-wrap}
+#login{max-width:420px;margin:80px auto}input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.err{color:var(--bad)}
+</style>
+</head>
+<body>
+<header><h1 data-t="title"></h1><span class="env">TARSHEEH_AI_LAB</span><span class="sp"></span><span class="who" id="who"></span>
+<button class="a" id="lang"></button><button class="a" id="out" data-t="logout"></button></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const T={ar:{title:"مركز تحكم ترشيح للذكاء الاصطناعي",logout:"خروج",login:"دخول",token:"رمز الدخول (من var/secrets/token_<role>)",overview:"نظرة عامة",agents:"الوكلاء",tasks:"المهام",orders:"الطلبات",approvals:"الموافقات",models:"النماذج",cost:"التكلفة",system:"الخادم",alerts:"التنبيهات",perms:"الصلاحيات",compare:"مقارنة النماذج",bench:"نتائج الاختبارات",audit:"سجل التدقيق",
+start:"شغّل",stop:"أوقف",approve:"اعتمد",reject:"ارفض",retry:"أعد المحاولة",resolve:"تم",running:"شغّال",stopped:"موقوف",status:"الحالة",agent:"الوكيل",step:"الخطوة",order:"الطلب",attempts:"المحاولات",error:"الخطأ",when:"الوقت",action:"الإجراء",reason:"السبب",pkg:"الباقة",progress:"التقدم",flags:"ملاحظات",customer:"العميل (تجريبي)",
+o_orders:"الطلبات",o_tasks:"المهام",o_appr:"موافقات تنتظر",o_alerts:"تنبيهات مفتوحة",o_calls:"نداءات النماذج (24 ساعة)",o_err:"أخطاء النماذج",o_fb:"استخدام البديل",o_ext:"نداءات خارجية (Claude/OpenAI)",o_cost:"التكلفة (24 ساعة)",services:"الخدمات",simnote:"«local-sim» محاكي وليس نموذج لغوي. أرقامه تقيس المنصة، لا جودة النموذج.",
+model:"النموذج",provider:"المزوّد",calls:"النداءات",mean:"المتوسط (ms)",p95:"P95 (ms)",tps:"توكن/ثانية",enabled:"مفعّل",disabled:"غير مفعّل",external:"خارجي",simulated:"محاكي",routes:"التوجيه حسب نوع المهمة",policy:"سياسة البديل الخارجي",allow:"السماح بالبديل الخارجي",save:"احفظ",notactive:"غير مفعّل بعد",
+cpu:"المعالج",ram:"الذاكرة",disk:"المساحة الحرة",gpu:"كرت الشاشة (GPU)",nogpu:"لا يوجد GPU على هذا الخادم",tools:"الأدوات",data:"البيانات",acts:"الإجراءات",sens:"إجراءات حساسة",mem:"الذاكرة",limits:"الحدود",goal:"الهدف",log:"السجل",roles:"الأدوار",rules:"قواعد ثابتة",prompt:"النص",run:"شغّل المقارنة",tasktype:"نوع المهمة",none:"لا يوجد",readonly:"صلاحيتك قراءة فقط",perorder:"متوسط التكلفة للطلب",
+all:"الكل",detail:"تفاصيل",files:"الملفات المحفوظة",sent:"رسائل (وهمية، ما تطلع من المختبر)"},
+en:{title:"Tarsheeh AI Control Center",logout:"Sign out",login:"Sign in",token:"Access token (from var/secrets/token_<role>)",overview:"Overview",agents:"Agents",tasks:"Tasks",orders:"Orders",approvals:"Approvals",models:"Models",cost:"Cost",system:"Server",alerts:"Alerts",perms:"Permissions",compare:"Model comparison",bench:"Test results",audit:"Audit log",
+start:"Start",stop:"Stop",approve:"Approve",reject:"Reject",retry:"Retry",resolve:"Resolve",running:"Running",stopped:"Stopped",status:"Status",agent:"Agent",step:"Step",order:"Order",attempts:"Attempts",error:"Error",when:"Time",action:"Action",reason:"Reason",pkg:"Package",progress:"Progress",flags:"Flags",customer:"Customer (synthetic)",
+o_orders:"Orders",o_tasks:"Tasks",o_appr:"Approvals waiting",o_alerts:"Open alerts",o_calls:"Model calls (24h)",o_err:"Model errors",o_fb:"Fallback used",o_ext:"External calls (Claude/OpenAI)",o_cost:"Cost (24h)",services:"Services",simnote:"\"local-sim\" is a simulator, not a language model. Its numbers measure the platform, not model quality.",
+model:"Model",provider:"Provider",calls:"Calls",mean:"Mean (ms)",p95:"P95 (ms)",tps:"Tokens/s",enabled:"Enabled",disabled:"Not enabled",external:"External",simulated:"Simulated",routes:"Routing by task type",policy:"External fallback policy",allow:"Allow external fallback",save:"Save",notactive:"Not active yet",
+cpu:"CPU",ram:"RAM",disk:"Free disk",gpu:"GPU",nogpu:"No GPU on this server",tools:"Tools",data:"Data",acts:"Actions",sens:"Sensitive actions",mem:"Memory",limits:"Limits",goal:"Goal",log:"Log",roles:"Roles",rules:"Locked rules",prompt:"Prompt",run:"Run comparison",tasktype:"Task type",none:"None",readonly:"Your role is read-only",perorder:"Average cost per order",
+all:"All",detail:"Details",files:"Stored files",sent:"Messages (mock, never leave the lab)"}};
+let L=localStorage.getItem("tl_lang")||"ar",tok=sessionStorage.getItem("tl_tok"),me=null,tab="overview",timer=null,sub=null;
+const t=k=>T[L][k]||k, $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const can=a=>me&&me.can.includes(a);
+async function api(p,o={}){const r=await fetch(p,{...o,headers:{authorization:"Bearer "+tok,"content-type":"application/json"}});if(r.status===401){tok=null;sessionStorage.removeItem("tl_tok");boot();throw new Error("401")}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||j.error||("HTTP "+r.status));return j}
+const tm=s=>s?new Date(s).toLocaleTimeString(L==="ar"?"ar-SA":"en-GB",{hour12:false}):"";
+const ST={succeeded:"good",delivered:"good",ok:"good",approved:"good",running:"mute",queued:"mute",received:"mute",waiting_approval:"warn",needs_approval:"warn",pending:"warn",warn:"warn",dead:"bad",failed:"bad",error:"bad",rejected:"bad",cancelled:"mute"};
+const badge=s=>`<span class="b ${ST[s]||"mute"}">${esc(s)}</span>`;
+const table=(heads,rows)=>rows.length?`<table><thead><tr>${heads.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`:`<p class="note">${t("none")}</p>`;
+const tile=(k,v,s="")=>`<div class="tile"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="s">${s}</div></div>`;
+const btn=(label,act,arg,cls="",perm=null)=>`<button class="a ${cls}" data-act="${act}" data-arg="${esc(arg)}" ${perm&&!can(perm)?`disabled title="${esc(t("readonly"))}"`:""}>${esc(label)}</button>`;
+const TABS=["overview","agents","tasks","orders","approvals","models","cost","system","alerts","perms","compare","bench","audit"];
+const V={
+async overview(){const o=await api("/api/overview"),sum=x=>Object.values(x).reduce((a,b)=>a+b,0);
+ const sv=Object.entries(o.services.providers).map(([n,p])=>[`<span class="mono">${esc(n)}</span>`,p.enabled?badge("ok").replace("ok",t("enabled")):`<span class="b mute">${t("notactive")}</span>`,p.enabled&&!p.external?(p.healthy?badge("ok"):badge("error")):"",(p.simulated?`<span class="b warn">${t("simulated")}</span> `:"")+(p.external?`<span class="b mute">${t("external")}</span>`:"")]);
+ sv.push(["worker","",o.services.worker_alive?badge("ok"):badge("error"),""],["postgres","",badge("ok"),""]);
+ return `<div class="grid">${tile(t("o_orders"),sum(o.orders),Object.entries(o.orders).map(([k,v])=>`${esc(k)}: ${v}`).join(" · "))}${tile(t("o_tasks"),sum(o.tasks),Object.entries(o.tasks).map(([k,v])=>`${esc(k)}: ${v}`).join(" · "))}${tile(t("o_appr"),o.approvals_pending)}${tile(t("o_alerts"),o.alerts_open)}${tile(t("o_calls"),o.llm_24h.calls,`${o.llm_24h.tokens} tokens`)}${tile(t("o_err"),o.llm_24h.errors)}${tile(t("o_fb"),o.llm_24h.fallback_calls)}${tile(t("o_ext"),o.llm_24h.external_calls,o.policy.allow_external?t("enabled"):t("disabled"))}${tile(t("o_cost"),"$"+o.llm_24h.usd.toFixed(4))}</div>
+ <div class="card"><h2>${t("services")}</h2>${table(["",t("status"),"health",""],sv)}<p class="note">${t("simnote")}</p></div>`},
+async agents(){const a=await api("/api/agents");
+ if(sub){const g=await api(`/api/agents/${encodeURIComponent(sub)}/log`);return `<div class="card"><h2>${t("log")}: <span class="mono">${esc(sub)}</span> ${btn("×","back","")}</h2>${table(["#",t("order"),t("step"),t("status"),t("attempts"),t("error"),t("when")],g.tasks.map(x=>[x.id,x.order_id,esc(x.step),badge(x.status),x.attempts,`<span class="mono">${esc(x.error||"")}</span>`,tm(x.finished_at||x.started_at)]))}</div>
+  <div class="card"><h2>${t("models")}</h2>${table([t("when"),"task",t("model"),t("status"),"#","ms","in","out","fallback",t("error")],g.llm_calls.map(x=>[tm(x.ts),x.task_id??"",`<span class="mono">${esc(x.model)}</span>${x.simulated?` <span class="b warn">${t("simulated")}</span>`:""}`,badge(x.status),x.attempt,x.latency_ms,x.in_tok,x.out_tok,x.fallback?"✓":"",`<span class="mono">${esc(x.error||"")}</span>`]))}</div>
+  <div class="card"><h2>${t("audit")}</h2>${table([t("when"),t("action"),"target"],g.audit.map(x=>[tm(x.ts),esc(x.action),esc(x.target||"")]))}</div>`}
+ return `<div class="card">${table([t("agent"),t("status"),t("goal"),t("model"),"queued","running","ok","wait","dead",""],a.map(x=>{const s=x.stats||{};return [`<b>${esc(L==="ar"?x.name_ar||x.name:x.name)}</b><div class="mono">${esc(x.id)}</div>`,x.enabled?`<span class="b good">${t("running")}</span>`:`<span class="b bad">${t("stopped")}</span>`,`<span class="note">${esc(x.goal)}</span>`,`<span class="mono">${esc(x.models.join(" → ")||"—")}</span>`,s.queued||0,s.running||0,s.succeeded||0,s.waiting||0,s.dead||0,`<div class="row">${x.enabled?btn(t("stop"),"agent-stop",x.id,"d","toggle_agent"):btn(t("start"),"agent-start",x.id,"p","toggle_agent")}${btn(t("log"),"agent-log",x.id)}</div>`]}))}</div>`},
+async tasks(){const f=sub||"";const r=await api("/api/tasks"+(f?`?status=${f}`:""));
+ return `<div class="row" style="margin-bottom:10px">${["","queued","running","succeeded","waiting_approval","dead"].map(s=>`<button class="a ${f===s?"p":""}" data-act="tfilter" data-arg="${s}">${s||t("all")}</button>`).join("")}</div>
+ <div class="card">${table(["#",t("order"),t("step"),t("agent"),t("status"),t("attempts"),t("error"),t("when"),""],r.map(x=>[x.id,x.order_id,esc(x.step),`<span class="mono">${esc(x.agent_id)}</span>`,badge(x.status),`${x.attempts}/${x.max_attempts}`,`<span class="mono">${esc(x.error||"")}</span>`,tm(x.finished_at||x.started_at||x.created_at),x.status==="dead"?btn(t("retry"),"task-retry",x.id,"","retry_task"):""]))}</div>`},
+async orders(){if(sub){const d=await api("/api/orders/"+sub);return `<div class="card"><h2>${t("order")} #${d.order.id} · <span class="mono">${esc(d.order.store_order_no)}</span> ${badge(d.order.status)} ${btn("×","back","")}</h2>
+  <p class="note">${t("customer")}: <span class="mono">${esc(d.order.customer)}</span> · ${t("pkg")}: ${esc(d.order.package||"")}</p>${table(["",t("step"),t("agent"),t("status"),t("attempts"),t("error"),"output"],d.tasks.map(x=>[x.seq,esc(x.step),`<span class="mono">${esc(x.agent_id)}</span>`,badge(x.status),x.attempts,`<span class="mono">${esc(x.error||"")}</span>`,`<span class="mono">${esc(JSON.stringify(x.output||{}).slice(0,160))}</span>`]))}</div>
+  <div class="card"><h2>${t("flags")}</h2><pre>${esc(JSON.stringify(d.order.flags,null,1))}</pre></div>
+  <div class="card"><h2>${t("files")}</h2>${d.artifacts.map(a=>`<details><summary><b>${esc(a.kind)}</b></summary><pre>${esc(JSON.stringify(a.content,null,1).slice(0,6000))}</pre></details>`).join("")||t("none")}</div>
+  <div class="card"><h2>${t("sent")}</h2>${table(["channel","to","body",t("status")],d.outbox.map(x=>[esc(x.channel),`<span class="mono">${esc(x.to_ref)}</span>`,esc(x.body),esc(x.status)]))}</div>`}
+ const r=await api("/api/orders");return `<div class="card">${table(["#","store no.",t("customer"),t("pkg"),t("status"),t("progress"),t("flags"),t("when"),""],r.map(x=>[x.id,`<span class="mono">${esc(x.store_order_no)}</span>`,`<span class="mono">${esc(x.customer)}</span>`,esc(x.package||""),badge(x.status),`${x.done}/${x.total}<div class="meter"><i style="width:${x.total?Math.round(100*x.done/x.total):0}%"></i></div>`,x.flags,tm(x.created_at),btn(t("detail"),"order-open",x.id)]))}</div>`},
+async approvals(){const r=await api("/api/approvals");return `<div class="card">${table(["#",t("order"),t("agent"),t("action"),t("reason"),"payload",t("status"),""],r.map(x=>[x.id,`<a href="#" data-act="order-open" data-arg="${x.order_id}">#${x.order_id}</a>`,`<span class="mono">${esc(x.agent_id)}</span>`,esc(x.action),esc(x.reason||""),`<span class="mono">${esc(JSON.stringify(x.payload||{}).slice(0,220))}</span>`,badge(x.status)+(x.decided_by?` <span class="note">${esc(x.decided_by)}</span>`:""),x.status==="pending"?`<div class="row">${btn(t("approve"),"appr-approve",x.id,"p","approve")}${btn(t("reject"),"appr-reject",x.id,"d","approve")}</div>`:""]))}</div>`},
+async models(){const m=await api("/api/models");return `<div class="card">${table([t("model"),t("provider"),t("status"),t("calls"),t("error"),t("mean"),t("p95"),t("tps"),"$"],m.models.map(x=>{const s=x.stats||{};return [`<span class="mono">${esc(x.key)} (${esc(x.model)})</span>`,`<span class="mono">${esc(x.provider)}</span>`,(x.enabled?`<span class="b good">${t("enabled")}</span>`:`<span class="b mute">${t("notactive")}</span>`)+(x.simulated?` <span class="b warn">${t("simulated")}</span>`:"")+(x.external?` <span class="b mute">${t("external")}</span>`:""),s.calls||0,s.errors||0,s.mean_ms??"",s.p95_ms!=null?Math.round(s.p95_ms):"",x.simulated?"—":(s.out_tok_per_s??""),s.usd!=null?s.usd.toFixed(4):""]}))}<p class="note">${t("simnote")}</p></div>
+ <div class="card"><h2>${t("routes")}</h2>${table([t("tasktype"),"→"],Object.entries(m.routes).map(([k,v])=>[`<span class="mono">${esc(k)}</span>`,`<span class="mono">${esc(v.join(" → "))}</span>`]))}</div>
+ <div class="card"><h2>${t("policy")}</h2><div class="row"><label><input type="checkbox" id="pol_on" style="width:auto" ${m.policy.allow_external?"checked":""} ${can("change_policy")?"":"disabled"}> ${t("allow")}</label></div>
+ <div class="row" style="margin-top:8px"><input id="pol_types" class="mono" style="max-width:340px" placeholder="write_ar, review" value="${esc((m.policy.allowed_task_types||[]).join(", "))}" ${can("change_policy")?"":"disabled"}><input id="pol_cap" style="max-width:120px" type="number" min="0" max="100" step="0.5" value="${esc(m.policy.max_external_usd_per_day||0)}" ${can("change_policy")?"":"disabled"}><span class="note">USD/day</span>${btn(t("save"),"policy-save","","p","change_policy")}</div>
+ <p class="note">${L==="ar"?"حتى لو فعّلته، ما يشتغل إلا إذا فيه مفتاح خاص بالمختبر في var/secrets والمزوّد مفعّل في config/models.yaml. مفاتيح الإنتاج ممنوعة هنا.":"Even when on, nothing is called unless a lab-only key exists in var/secrets and the provider is enabled in config/models.yaml. Production keys are not allowed here."}</p></div>`},
+async cost(){const c=await api("/api/cost");return `<div class="grid">${tile(t("perorder"),"$"+c.per_order.avg_usd.toFixed(4),`${Math.round(c.per_order.avg_tokens)} tokens · ${c.per_order.orders} ${t("orders")}`)}${tile(t("o_fb"),c.fallback.fallback_calls)}${tile(t("o_ext"),c.fallback.external_calls,"$"+c.fallback.external_usd.toFixed(4))}</div>
+ <div class="card">${table([t("agent"),t("calls"),"in tokens","out tokens","$"],c.by_agent.map(x=>[`<span class="mono">${esc(x.agent_id)}</span>`,x.calls,x.in_tok,x.out_tok,x.usd.toFixed(4)]))}<p class="note">${esc(c.note)}</p></div>`},
+async system(){const s=await api("/api/system");const m=(p)=>`<div class="meter"><i style="width:${Math.min(100,p)}%"></i></div>`;
+ return `<div class="grid"><div class="tile"><div class="k">${t("cpu")} (${s.cpu_count})</div><div class="v">${s.cpu_pct}%</div>${m(s.cpu_pct)}</div><div class="tile"><div class="k">${t("ram")}</div><div class="v">${s.ram_used_gb} / ${s.ram_total_gb} GB</div>${m(s.ram_pct)}</div>${tile(t("disk"),s.disk_free_gb+" GB")}<div class="tile"><div class="k">${t("gpu")}</div><div class="v">${s.gpu.available?s.gpu.gpus.length:"—"}</div><div class="s">${s.gpu.available?s.gpu.gpus.map(g=>`${esc(g.name)} ${esc(g.util_pct)}% ${esc(g.mem_used_mb)}/${esc(g.mem_total_mb)} MB`).join("<br>"):t("nogpu")}</div></div></div>
+ <div class="card"><h2>circuit breakers</h2><pre>${esc(JSON.stringify(s.breakers,null,1))}</pre><p class="note">${L==="ar"?"حالة القاطع هنا تخص عملية الـAPI فقط؛ كل عامل له قاطعه.":"Breaker state shown is for the API process; each worker keeps its own."}</p></div>`},
+async alerts(){const r=await api("/api/alerts");return `<div class="card">${table([t("when"),"level","kind","message","ref",""],r.map(x=>[tm(x.ts),badge(x.level),esc(x.kind),esc(x.message),`<span class="mono">${esc(x.ref||"")}</span>`,x.resolved?"✓":btn(t("resolve"),"alert-resolve",x.id,"","approve")]))}</div>`},
+async perms(){const p=await api("/api/permissions");return `<div class="card"><h2>${t("roles")}</h2>${table([t("action"),"min role"],Object.entries(p.roles).map(([a,r])=>[`<span class="mono">${esc(a)}</span>`,esc(r)]))}${table(["user","role"],p.users.map(u=>[`<span class="mono">${esc(u.name)}</span>`,esc(u.role)]))}</div>
+ <div class="card"><h2>${t("agents")}</h2>${table([t("agent"),t("tools"),t("data"),t("acts"),t("sens"),t("mem")],p.agents.map(a=>[`<span class="mono">${esc(a.id)}</span>`,`<span class="mono">${esc((a.tools||[]).join(", ")||"—")}</span>`,`<span class="mono">${esc((a.data||[]).join(", "))}</span>`,`<span class="mono">${esc((a.actions||[]).join(", ")||"—")}</span>`,`<span class="mono">${esc(JSON.stringify(a.sensitive_actions))}</span>`,`<span class="mono">${esc(JSON.stringify(a.memory))}</span>`]))}</div>
+ <div class="card"><h2>${t("rules")}</h2><ol>${p.locked_rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`},
+async compare(){const m=await api("/api/models");return `<div class="card"><h2>${t("compare")}</h2><div class="row"><select id="cmp_type" style="max-width:220px">${Object.keys(m.routes).map(k=>`<option>${esc(k)}</option>`).join("")}</select>${btn(t("run"),"compare-run","","p","compare_models")}</div><textarea id="cmp_prompt" rows="5" style="margin-top:8px" placeholder="${t("prompt")}"></textarea><div id="cmp_out" style="margin-top:10px"></div><p class="note">${t("simnote")}</p></div>`},
+async bench(){const r=await api("/api/bench");return r.length?r.map(x=>`<div class="card"><h2>${esc(x.suite)} / ${esc(x.name)} <span class="note">${new Date(x.ts).toISOString().slice(0,16)}</span></h2><pre>${esc(JSON.stringify(x.data,null,1))}</pre></div>`).join(""):`<div class="card"><p class="note">${t("none")}</p></div>`},
+async audit(){const r=await api("/api/audit");return `<div class="card">${table([t("when"),"actor",t("action"),"target","detail"],r.map(x=>[tm(x.ts),`<span class="mono">${esc(x.actor)}</span>`,esc(x.action),`<span class="mono">${esc(x.target||"")}</span>`,`<span class="mono">${esc(JSON.stringify(x.detail||{}).slice(0,160))}</span>`]))}</div>`}};
+const ACT={
+ "agent-start":id=>api(`/api/agents/${id}/start`,{method:"POST"}),"agent-stop":id=>api(`/api/agents/${id}/stop`,{method:"POST"}),"agent-log":id=>{sub=id},"back":()=>{sub=null},
+ "tfilter":s=>{sub=s||null},"task-retry":id=>api(`/api/tasks/${id}/retry`,{method:"POST"}),"order-open":id=>{tab="orders";sub=id},
+ "appr-approve":id=>api(`/api/approvals/${id}/approve`,{method:"POST"}),"appr-reject":id=>api(`/api/approvals/${id}/reject`,{method:"POST"}),"alert-resolve":id=>api(`/api/alerts/${id}/resolve`,{method:"POST"}),
+ "policy-save":()=>api("/api/policy/fallback",{method:"POST",body:JSON.stringify({allow_external:$("#pol_on").checked,allowed_task_types:$("#pol_types").value.split(",").map(s=>s.trim()).filter(Boolean),max_external_usd_per_day:Number($("#pol_cap").value||0)})}),
+ "compare-run":async()=>{const o=$("#cmp_out");o.textContent="…";const r=await api("/api/compare",{method:"POST",body:JSON.stringify({task_type:$("#cmp_type").value,prompt:$("#cmp_prompt").value})});
+  o.innerHTML=r.map(x=>`<div class="card"><b class="mono">${esc(x.model)}</b> ${x.active?(x.simulated?`<span class="b warn">${t("simulated")}</span>`:""):`<span class="b mute">${t("notactive")}: ${esc(x.reason)}</span>`} ${x.latency_ms!=null?`<span class="note">${x.latency_ms} ms · ${x.out_tok} tok</span>`:""}${x.error?`<p class="err">${esc(x.error)}</p>`:""}${x.text?`<pre>${esc(x.text)}</pre>`:""}</div>`).join("");return "keep"}};
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;e.preventDefault();try{const r=await ACT[b.dataset.act](b.dataset.arg);if(r!=="keep")render()}catch(x){alert(x.message)}});
+function chrome(){document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t(n.dataset.t));$("#lang").textContent=L==="ar"?"English":"العربية";document.title=t("title")+" (LAB)";
+ $("#who").textContent=me?`${me.name} · ${me.role}`:"";$("#out").style.display=me?"":"none";
+ $("#nav").innerHTML=me?TABS.map(k=>`<button class="${k===tab?"on":""}" data-tab="${k}">${esc(t(k))}</button>`).join(""):""}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;sub=null;render()}});
+$("#lang").onclick=()=>{L=L==="ar"?"en":"ar";localStorage.setItem("tl_lang",L);render()};
+$("#out").onclick=()=>{tok=null;me=null;sessionStorage.removeItem("tl_tok");boot()};
+async function render(){chrome();if(!me)return;const keep=["compare"].includes(tab)&&$("#cmp_prompt");if(keep)return;try{$("#main").innerHTML=await V[tab]()}catch(x){if(x.message!=="401")$("#main").innerHTML=`<div class="card err">${esc(x.message)}</div>`}}
+async function boot(){clearInterval(timer);me=null;if(tok){try{me=await api("/api/me")}catch{tok=null}}
+ if(!me){chrome();$("#main").innerHTML=`<div class="card" id="login"><h2>${t("login")}</h2><p class="note">${t("token")}</p><input id="tk" type="password" autocomplete="off"><p id="le" class="err"></p><button class="a p" id="go">${t("login")}</button></div>`;
+  $("#go").onclick=async()=>{tok=$("#tk").value.trim();sessionStorage.setItem("tl_tok",tok);await boot();if(!me)$("#le").textContent="401"};return}
+ render();timer=setInterval(()=>{if(!document.hidden&&!["compare","perms","bench"].includes(tab)&&!document.querySelector("#pol_types:focus,#pol_cap:focus"))render()},4000)}
+boot();
+</script>
+</body>
+</html>

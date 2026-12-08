@@ -1,0 +1,370 @@
+{
+ "concurrent_10": {
+  "model": "local-sim (SIMULATED, not a language model)",
+  "sim_latency_ms": "150+U(0,100)",
+  "worker_threads": "16",
+  "host": "4 vCPU, 16 GB RAM, no GPU",
+  "orders": 10,
+  "by_status": {
+   "delivered": 10
+  },
+  "success_rate": 1.0,
+  "error_rate": 0.0,
+  "order_latency_s": {
+   "mean": 2.07,
+   "p50": 2.23,
+   "p95": 2.44,
+   "p99": 2.44,
+   "max": 2.44
+  },
+  "wall_s": 2.58,
+  "throughput_orders_per_min": 232.7,
+  "tasks": 82,
+  "tasks_per_s": 31.8,
+  "dead_tasks": 0,
+  "task_attempts": 82,
+  "mean_step_s": 0.219,
+  "llm_calls": 69,
+  "llm_errors": 0,
+  "llm_tokens": 300248,
+  "external_calls": 0,
+  "duplicate_customer_messages": 0,
+  "messages_sent_mock": 10,
+  "resources": {
+   "cpu_pct_mean": 19.8,
+   "cpu_pct_peak": 26.2,
+   "ram_gb_peak": 0.75,
+   "gpu": "none on this machine"
+  },
+  "webhook_non_200": 0
+ },
+ "concurrent_25": {
+  "model": "local-sim (SIMULATED, not a language model)",
+  "sim_latency_ms": "150+U(0,100)",
+  "worker_threads": "16",
+  "host": "4 vCPU, 16 GB RAM, no GPU",
+  "orders": 25,
+  "by_status": {
+   "delivered": 25
+  },
+  "success_rate": 1.0,
+  "error_rate": 0.0,
+  "order_latency_s": {
+   "mean": 3.11,
+   "p50": 2.81,
+   "p95": 4.46,
+   "p99": 4.49,
+   "max": 4.49
+  },
+  "wall_s": 4.62,
+  "throughput_orders_per_min": 324.7,
+  "tasks": 216,
+  "tasks_per_s": 46.8,
+  "dead_tasks": 0,
+  "task_attempts": 216,
+  "mean_step_s": 0.235,
+  "llm_calls": 187,
+  "llm_errors": 0,
+  "llm_tokens": 953987,
+  "external_calls": 0,
+  "duplicate_customer_messages": 0,
+  "messages_sent_mock": 25,
+  "resources": {
+   "cpu_pct_mean": 30.1,
+   "cpu_pct_peak": 44.0,
+   "ram_gb_peak": 0.93,
+   "gpu": "none on this machine"
+  },
+  "webhook_non_200": 0
+ },
+ "concurrent_50": {
+  "model": "local-sim (SIMULATED, not a language model)",
+  "sim_latency_ms": "150+U(0,100)",
+  "worker_threads": "16",
+  "host": "4 vCPU, 16 GB RAM, no GPU",
+  "orders": 50,
+  "by_status": {
+   "delivered": 50
+  },
+  "success_rate": 1.0,
+  "error_rate": 0.0,
+  "order_latency_s": {
+   "mean": 4.91,
+   "p50": 5.04,
+   "p95": 7.12,
+   "p99": 7.64,
+   "max": 7.64
+  },
+  "wall_s": 7.95,
+  "throughput_orders_per_min": 377.5,
+  "tasks": 430,
+  "tasks_per_s": 54.1,
+  "dead_tasks": 0,
+  "task_attempts": 430,
+  "mean_step_s": 0.236,
+  "llm_calls": 372,
+  "llm_errors": 0,
+  "llm_tokens": 1926197,
+  "external_calls": 0,
+  "duplicate_customer_messages": 0,
+  "messages_sent_mock": 50,
+  "resources": {
+   "cpu_pct_mean": 35.8,
+   "cpu_pct_peak": 58.3,
+   "ram_gb_peak": 1.1,
+   "gpu": "none on this machine"
+  },
+  "webhook_non_200": 0
+ },
+ "concurrent_100": {
+  "model": "local-sim (SIMULATED, not a language model)",
+  "sim_latency_ms": "150+U(0,100)",
+  "worker_threads": "16",
+  "host": "4 vCPU, 16 GB RAM, no GPU",
+  "orders": 100,
+  "by_status": {
+   "delivered": 100
+  },
+  "success_rate": 1.0,
+  "error_rate": 0.0,
+  "order_latency_s": {
+   "mean": 7.87,
+   "p50": 8.09,
+   "p95": 12.93,
+   "p99": 13.13,
+   "max": 13.25
+  },
+  "wall_s": 13.55,
+  "throughput_orders_per_min": 442.9,
+  "tasks": 860,
+  "tasks_per_s": 63.5,
+  "dead_tasks": 0,
+  "task_attempts": 860,
+  "mean_step_s": 0.223,
+  "llm_calls": 745,
+  "llm_errors": 0,
+  "llm_tokens": 3720413,
+  "external_calls": 0,
+  "duplicate_customer_messages": 0,
+  "messages_sent_mock": 100,
+  "resources": {
+   "cpu_pct_mean": 39.0,
+   "cpu_pct_peak": 51.5,
+   "ram_gb_peak": 1.08,
+   "gpu": "none on this machine"
+  },
+  "webhook_non_200": 0
+ },
+ "month_1000_orders_run1_hit_token_budget": {
+  "model": "local-sim (SIMULATED, not a language model)",
+  "sim_latency_ms": "150+U(0,100)",
+  "worker_threads": "16",
+  "host": "4 vCPU, 16 GB RAM, no GPU",
+  "orders": 1000,
+  "by_status": {
+   "delivered": 327,
+   "failed": 673
+  },
+  "success_rate": 0.327,
+  "error_rate": 0.673,
+  "order_latency_s": {
+   "mean": 1.57,
+   "p50": 1.75,
+   "p95": 2.06,
+   "p99": 2.16,
+   "max": 2.32
+  },
+  "wall_s": 195.12,
+  "throughput_orders_per_min": 100.6,
+  "tasks": 8378,
+  "tasks_per_s": 42.9,
+  "dead_tasks": 673,
+  "task_attempts": 8419,
+  "mean_step_s": 0.195,
+  "llm_calls": 5252,
+  "llm_errors": 0,
+  "llm_tokens": 11494211,
+  "external_calls": 0,
+  "duplicate_customer_messages": 0,
+  "messages_sent_mock": 314,
+  "resources": {
+   "cpu_pct_mean": 32.2,
+   "cpu_pct_peak": 70.1,
+   "ram_gb_peak": 0.87,
+   "gpu": "none on this machine"
+  },
+  "webhook_non_200": 0,
+  "arrival_window_s": 183.8,
+  "arrival_rate_per_s": 5.0,
+  "note": "1,000 orders (one month at the business target) compressed into the arrival window; in production they arrive over 30 days (about 1.4 per hour)",
+  "approvals": {
+   "approved": 13
+  },
+  "db_growth_mb": 16.6,
+  "db_kb_per_order": 17.0
+ },
+ "spike_300_run1_hit_token_budget": {
+  "model": "local-sim (SIMULATED, not a language model)",
+  "sim_latency_ms": "150+U(0,100)",
+  "worker_threads": "16",
+  "host": "4 vCPU, 16 GB RAM, no GPU",
+  "baseline_1_per_s": {
+   "order_latency_s": {
+    "mean": 1.82,
+    "p50": 1.86,
+    "p95": 2.31,
+    "p99": 2.38,
+    "max": 2.38
+   }
+  },
+  "spike_orders": 300,
+  "webhook_accept_s": 1.03,
+  "webhook_non_200": 0,
+  "drain_s": 42.22,
+  "spike_latency_s": {
+   "mean": 13.31,
+   "p95": 26.41,
+   "p99": 30.34
+  },
+  "final": {
+   "orders": 330,
+   "by_status": {
+    "failed": 112,
+    "delivered": 218
+   },
+   "success_rate": 0.6606,
+   "error_rate": 0.3394,
+   "order_latency_s": {
+    "mean": 11.73,
+    "p50": 11.17,
+    "p95": 25.49,
+    "p99": 30.34,
+    "max": 30.78
+   },
+   "wall_s": 42.22,
+   "throughput_orders_per_min": 309.8,
+   "tasks": 2853,
+   "tasks_per_s": 67.6,
+   "dead_tasks": 112,
+   "task_attempts": 2853,
+   "mean_step_s": 0.212,
+   "llm_calls": 2138,
+   "llm_errors": 0,
+   "llm_tokens": 8153388,
+   "external_calls": 0,
+   "duplicate_customer_messages": 0,
+   "messages_sent_mock": 218
+  },
+  "resources": {
+   "cpu_pct_mean": 25.2,
+   "cpu_pct_peak": 71.4,
+   "ram_gb_peak": 0.81,
+   "gpu": "none on this machine"
+  }
+ },
+ "month_1000_orders": {
+  "model": "local-sim (SIMULATED, not a language model)",
+  "sim_latency_ms": "150+U(0,100)",
+  "worker_threads": "16",
+  "host": "4 vCPU, 16 GB RAM, no GPU",
+  "orders": 1000,
+  "by_status": {
+   "delivered": 1000
+  },
+  "success_rate": 1.0,
+  "error_rate": 0.0,
+  "order_latency_s": {
+   "mean": 1.8,
+   "p50": 1.9,
+   "p95": 2.15,
+   "p99": 2.32,
+   "max": 2.52
+  },
+  "wall_s": 185.69,
+  "throughput_orders_per_min": 323.1,
+  "tasks": 8378,
+  "tasks_per_s": 45.1,
+  "dead_tasks": 0,
+  "task_attempts": 8378,
+  "mean_step_s": 0.202,
+  "llm_calls": 7229,
+  "llm_errors": 0,
+  "llm_tokens": 36360546,
+  "external_calls": 0,
+  "duplicate_customer_messages": 0,
+  "messages_sent_mock": 946,
+  "resources": {
+   "cpu_pct_mean": 27.6,
+   "cpu_pct_peak": 49.2,
+   "ram_gb_peak": 0.87,
+   "gpu": "none on this machine"
+  },
+  "webhook_non_200": 0,
+  "arrival_window_s": 183.7,
+  "arrival_rate_per_s": 5.0,
+  "note": "1,000 orders (one month at the business target) compressed into the arrival window; in production they arrive over 30 days (about 1.4 per hour)",
+  "approvals": {
+   "approved": 54
+  },
+  "db_growth_mb": 24.6,
+  "db_kb_per_order": 25.2
+ },
+ "spike_300": {
+  "model": "local-sim (SIMULATED, not a language model)",
+  "sim_latency_ms": "150+U(0,100)",
+  "worker_threads": "16",
+  "host": "4 vCPU, 16 GB RAM, no GPU",
+  "baseline_1_per_s": {
+   "order_latency_s": {
+    "mean": 1.79,
+    "p50": 1.87,
+    "p95": 2.11,
+    "p99": 2.16,
+    "max": 2.16
+   }
+  },
+  "spike_orders": 300,
+  "webhook_accept_s": 1.19,
+  "webhook_non_200": 0,
+  "drain_s": 37.33,
+  "spike_latency_s": {
+   "mean": 19.15,
+   "p95": 34.25,
+   "p99": 35.55
+  },
+  "final": {
+   "orders": 330,
+   "by_status": {
+    "delivered": 330
+   },
+   "success_rate": 1.0,
+   "error_rate": 0.0,
+   "order_latency_s": {
+    "mean": 17.57,
+    "p50": 17.67,
+    "p95": 34.25,
+    "p99": 35.55,
+    "max": 35.97
+   },
+   "wall_s": 37.33,
+   "throughput_orders_per_min": 530.4,
+   "tasks": 2853,
+   "tasks_per_s": 76.4,
+   "dead_tasks": 0,
+   "task_attempts": 2853,
+   "mean_step_s": 0.214,
+   "llm_calls": 2474,
+   "llm_errors": 0,
+   "llm_tokens": 12324930,
+   "external_calls": 0,
+   "duplicate_customer_messages": 0,
+   "messages_sent_mock": 330
+  },
+  "resources": {
+   "cpu_pct_mean": 26.8,
+   "cpu_pct_peak": 74.1,
+   "ram_gb_peak": 0.81,
+   "gpu": "none on this machine"
+  }
+ }
+}

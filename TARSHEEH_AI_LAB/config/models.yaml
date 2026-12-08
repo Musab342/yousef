@@ -1,0 +1,65 @@
+# Model gateway configuration. Agents never name a provider: they name a task_type and the
+# gateway resolves it here. Swap a model by editing this file (or POST /api/gateway/reload).
+providers:
+  local-sim:            # deterministic stand-in used to exercise the platform. NOT a language model.
+    kind: openai_compat
+    base_url: http://127.0.0.1:8701/v1
+    external: false
+    simulated: true
+    enabled: true
+    max_concurrency: 32
+  local-llm:            # self-hosted open model behind any OpenAI-compatible server (vLLM, llama.cpp, TGI)
+    kind: openai_compat
+    base_url: http://127.0.0.1:8702/v1
+    external: false
+    simulated: false
+    enabled: false      # turned on once a model server is running
+    max_concurrency: 2
+  claude:               # optional external fallback. Needs its own LAB key (never a production key).
+    kind: anthropic
+    base_url: https://api.anthropic.com
+    secret: anthropic_lab_key
+    external: true
+    enabled: false
+    max_concurrency: 4
+  openai:
+    kind: openai_compat
+    base_url: https://api.openai.com/v1
+    secret: openai_lab_key
+    external: true
+    enabled: false
+    max_concurrency: 4
+
+models:
+  sim:        {provider: local-sim, name: tarsheeh-sim-1, usd_per_mtok_in: 0, usd_per_mtok_out: 0}
+  local:      {provider: local-llm, name: local-model,    usd_per_mtok_in: 0, usd_per_mtok_out: 0}
+  claude-fast:   {provider: claude, name: claude-haiku-5-5,  usd_per_mtok_in: 0.1, usd_per_mtok_out: 0.5}   # prices copied from production AI_PRICE table
+  claude-strong: {provider: claude, name: claude-sonnet-5-5, usd_per_mtok_in: 2,   usd_per_mtok_out: 10}
+
+# task_type -> ordered candidate models. First healthy, enabled, policy-allowed one wins.
+routes:
+  default:    [local, sim]
+  classify:   [local, sim]
+  extract:    [local, sim, claude-fast]
+  write_en:   [local, sim, claude-strong]
+  write_ar:   [local, sim, claude-strong]
+  review:     [local, sim, claude-strong]
+  qa:         [local, sim, claude-fast]
+  chat_ar:    [local, sim, claude-fast]
+
+fallback_policy:
+  allow_external: false            # master switch. false = the lab never calls Claude/OpenAI.
+  allowed_task_types: []           # e.g. [write_ar, review]
+  max_external_usd_per_day: 0
+  require_approval_first: true     # owner must flip allow_external explicitly; recorded in audit_log
+
+retry:
+  max_attempts: 3
+  backoff_ms: [200, 800, 2000]
+  timeout_s: 60
+circuit_breaker:
+  failures: 5
+  cooldown_s: 15
+limits:
+  max_tokens_per_call: 8000
+  default_daily_tokens_per_agent: 5000000

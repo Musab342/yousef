@@ -1,0 +1,19 @@
+.venv/
+var/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+docs/private/
+# production audit documents: confidential, this repository is public
+docs/MASTER_SYSTEM_AUDIT.md
+docs/AGENTS_INVENTORY.md
+docs/API_INTEGRATIONS.md
+docs/DATABASE_SCHEMA.md
+docs/WORKFLOWS_MAP.md
+docs/AI_COST_ANALYSIS.md
+docs/SERVICES_CATALOG.md
+docs/MIGRATION_PLAN.md
+docs/SECURITY_AUDIT.md
+docs/CURRENT_ARCHITECTURE.md
+deliver/
